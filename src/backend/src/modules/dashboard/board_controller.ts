@@ -3,6 +3,13 @@ import { ValidationError } from '../../common/validation_error';
 import { CardMoveService } from './card_move_service';
 import { Column } from './card_model';
 
+// Maximo valor de posicion: coincide con el tope de un integer de 4 bytes de
+// PostgreSQL (2^31 - 1), que es el tipo de la columna `posicion` en la tabla
+// tarjetas (001_rf_arb_07.sql, T1.1 de Silvana). Rechazar aqui un valor mayor
+// evita que la peticion llegue a la base solo para fallar alla con un error menos
+// claro; el minimo 1 lo fija el contrato T3.1 y el CHECK (posicion >= 1) del SQL.
+const maxPosition = 2147483647;
+
 // BoardController — punto de entrada HTTP del Modulo Dashboard para RF-ARB-07 (T3.2 / SLAC-9).
 //
 // Responsabilidad (y SOLO esta): traducir entre HTTP y el servicio.
@@ -84,12 +91,21 @@ export class BoardController {
     return value as Column;
   }
 
-  // Convierte el valor recibido en una posicion valida o rechaza con 400. Regla
-  // provisional (Propuesta P6, OQ-5 sin cerrar): entero >= 1. El rango definitivo y
-  // el reordenamiento de las demas tarjetas se definiran cuando se resuelva OQ-5.
+  // Convierte el valor recibido en una posicion valida o rechaza con 400. Rango
+  // aceptado: entero entre 1 y maxPosition. El minimo 1 lo fija el contrato T3.1
+  // (Propuesta P6) y el CHECK (posicion >= 1) del SQL de T1.1; el maximo es el tope
+  // del integer de PostgreSQL de esa misma columna. El reordenamiento de las demas
+  // tarjetas al mover queda fuera de este alcance (OQ-5 sin cerrar).
   private parsePosition(value: unknown): number {
-    if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
-      throw new ValidationError('La posición debe ser un entero mayor o igual a 1');
+    if (
+      typeof value !== 'number' ||
+      !Number.isInteger(value) ||
+      value < 1 ||
+      value > maxPosition
+    ) {
+      throw new ValidationError(
+        `La posición debe ser un entero entre 1 y ${maxPosition}`,
+      );
     }
     return value;
   }
