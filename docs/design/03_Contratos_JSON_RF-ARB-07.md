@@ -5,11 +5,11 @@
 |                         |                                                                                   |
 |-------------------------|-----------------------------------------------------------------------------------|
 | **Ticket**              | T3.1 — Definir y publicar contratos JSON para endpoints de RF-ARB-07. *Identificador de Jira: pendiente de confirmar* |
-| **Autor**               | Hare Zeiyiukuin Atehortua Rincon. *El texto del ticket dice "Responsable: Hare (en conjunto con Deisy)"; el acuerdo del equipo es que el autor es Hare. Pendiente de corregir en el ticket* |
+| **Autor**               | Hare Zeiyiukuin Atehortua Rincon, Deisy Viviana Lara Sisa
 | **Consulta y revisión** | Deisy Viviana Lara Sisa                                                            |
 | **Aprobación**          | *Pendiente (P10).* El ticket pide la aprobación de Deisy, David y Fredy; la tabla de revisores menciona solo a Deisy |
 | **Estado**              | Candidata, pendiente de aprobación (P10). Estado de cada sección en la tabla siguiente |
-| **Fecha**               | *Se fija al publicar*                                                              |
+| **Fecha**               | 29/11/2026                                                             |
 | **Ubicación propuesta** | `docs/design/03_Contratos_JSON_RF-ARB-07.md` *(P11)*                              |
 | **Código de referencia**| Rama main (código integrado del walking skeleton: filtro global de excepciones, controladores base, proxy de Vite y api.ts). Este contrato no toma como fuente ningún código sin fusionar. Las rutas de archivo usan la raíz src/ actual; el renombrado a app/ está pendiente de confirmación. |
 | **Relación con la implementación** | Según los tickets, T3.1 bloquea a T2.1, T3.2, T4.1 y T5.1. Este contrato se deriva de D1, D2 y RF-ARB-07, y la implementación de esos tickets se alinea con él. Si el código difiere del contrato, se corrige el código o se propone un cambio al contrato; el código no redefine el contrato |
