@@ -1,4 +1,5 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from '@nestjs/common';
+import { NotFoundError } from './not_found_error';
 import { ValidationError } from './validation_error';
 
 // Tipo mínimo de la respuesta, para no depender de los tipos de express.
@@ -7,7 +8,7 @@ interface JsonResponse {
 }
 
 // Único lugar donde los errores se convierten en respuestas HTTP:
-// ValidationError -> 400, HttpException -> su propio código, el resto -> 500.
+// ValidationError -> 400, NotFoundError -> 404, HttpException -> su propio código, el resto -> 500.
 @Catch()
 export class AppExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(AppExceptionFilter.name);
@@ -17,6 +18,11 @@ export class AppExceptionFilter implements ExceptionFilter {
 
     if (exception instanceof ValidationError) {
       response.status(400).json({ error: exception.message });
+      return;
+    }
+
+    if (exception instanceof NotFoundError) {
+      response.status(404).json({ error: exception.message });
       return;
     }
 
