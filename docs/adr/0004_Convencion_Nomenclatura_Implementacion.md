@@ -26,6 +26,8 @@ Se usarán las siguientes convenciones:
 | Métodos y funciones | `camelCase` | `moveCard()`, `countPending()` |
 | Variables, propiedades y parámetros | `camelCase` | `targetColumn`, `pendingCount`, `cardId` |
 | Variables globales y constantes | `camelCase` | `defaultColumn`, `maxPendingSubtasks` |
+| Entidades | singular y `PascalCase` | `UserOrder` |
+| Tablas | plural y `snake_case` | `user_orders` |
 
 Los nombres deben conservar las mismas mayúsculas y minúsculas en su declaración, exportación, importación y uso. Por ejemplo, una clase exportada como `CardMoveService` debe importarse y utilizarse con ese mismo nombre.
 

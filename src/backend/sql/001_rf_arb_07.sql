@@ -7,6 +7,9 @@
 --   * responsable_id: membresia responsable, opcional.
 --   * columna: estado kanban. CHECK con los 3 valores EXACTOS del modelo E-R;
 --       este es el contrato que usa la regla RN-12 de T2.1 (WHERE columna <> 'hecho').
+--       Estos valores (por_hacer / en_progreso / hecho) son internos del servidor:
+--       el contrato de la API solo expone los valores de la Sección 5, y la
+--       traducción vive en PgCardRepository (Column <-> columna).
 -- Se omiten las FK opcionales del E-R que apuntan a modulos aun inexistentes
 -- (mensaje_origen_id, encuesta_origen_id); se agregaran cuando esos modulos existan.
 -- -----------------------------------------------------------------------------
