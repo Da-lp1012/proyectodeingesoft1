@@ -50,4 +50,16 @@ describe('MoveResult', () => {
     expect(result.isMoved()).toBe(false);
     expect(result.getPendingCount()).toBe(3);
   });
+
+  it('blocked(0) lanza error (0 seria success, no un bloqueo)', () => {
+    expect(() => MoveResult.blocked(0)).toThrow();
+  });
+
+  it('blocked(-1) lanza error (no hay un conteo negativo)', () => {
+    expect(() => MoveResult.blocked(-1)).toThrow();
+  });
+
+  it('blocked(1.5) lanza error (el conteo es entero)', () => {
+    expect(() => MoveResult.blocked(1.5)).toThrow();
+  });
 });

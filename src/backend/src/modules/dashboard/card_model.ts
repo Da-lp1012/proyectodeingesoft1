@@ -24,7 +24,9 @@ export function isDone(card: Card): boolean {
 
 // Resultado de mover una tarjeta. Solo se crea con success() o blocked(n), de modo que
 // nunca exista un resultado contradictorio (movido y con subtareas pendientes a la vez).
-// El texto del mensaje para el usuario lo arma la interfaz (RNF-USA-04).
+// blocked() ademas exige n entero >= 1, asi la clase GARANTIZA la invariante y no solo
+// confia en quien la llama. El texto del mensaje para el usuario lo arma la interfaz
+// (RNF-USA-04).
 export class MoveResult {
   private constructor(
     private readonly moved: boolean,
@@ -36,6 +38,15 @@ export class MoveResult {
   }
 
   static blocked(pendingCount: number): MoveResult {
+    // Un bloqueo implica al menos una subtarea pendiente: 0 seria success(), no blocked.
+    // Validamos para que la clase garantice su invariante (no solo confiar en quien la
+    // llama). Es un Error comun, no ValidationError: un blocked(0) o blocked(1.5) seria un
+    // bug del servidor, no un dato malo del cliente.
+    if (!Number.isInteger(pendingCount) || pendingCount < 1) {
+      throw new Error(
+        `MoveResult.blocked requiere un entero >= 1; recibio ${pendingCount}`,
+      );
+    }
     return new MoveResult(false, pendingCount);
   }
 
