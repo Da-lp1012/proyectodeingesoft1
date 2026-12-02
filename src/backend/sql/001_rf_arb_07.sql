@@ -68,10 +68,9 @@ CREATE TABLE IF NOT EXISTS membresias (
 --   * responsable_id: membresia responsable, opcional.
 --   * columna: estado kanban. CHECK con los 3 valores EXACTOS del modelo E-R;
 --       este es el contrato que usa la regla RN-12 de T2.1 (WHERE columna <> 'hecho').
---       No existe estado "bloqueado": se calcula dinamicamente, no se guarda.
---   * posicion: orden dentro de la columna. Minimo 1 (alineado con el contrato
---       JSON de T3.1, que pide position >= 1). No hay UNIQUE sobre (columna,
---       posicion): el servidor no reacomoda tarjetas al mover, pueden repetirse.
+--       Estos valores (por_hacer / en_progreso / hecho) son internos del servidor:
+--       el contrato de la API solo expone los valores de la Sección 5, y la
+--       traducción vive en PgCardRepository (Column <-> columna).
 -- Se omiten las FK opcionales del E-R que apuntan a modulos aun inexistentes
 -- (mensaje_origen_id, encuesta_origen_id); se agregaran cuando esos modulos existan.
 -- -----------------------------------------------------------------------------
