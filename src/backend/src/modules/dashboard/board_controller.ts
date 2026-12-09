@@ -10,6 +10,13 @@ import { Column } from './card_model';
 // claro; el minimo 1 lo fija el contrato T3.1 y el CHECK (posicion >= 1) del SQL.
 const maxPosition = 2147483647;
 
+// Forma de un identificador UUID (8-4-4-4-12 en hexadecimal). El contrato T3.1 (A-6)
+// define teamId y cardId como UUID; un valor con otra forma es INVALID_INPUT y debe
+// rechazarse ANTES de llamar al servicio, porque con el repositorio real PostgreSQL
+// fallaria con "invalid input syntax for type uuid" y responderia 500. No se restringe
+// la version del UUID: el contrato solo pide que sea un UUID.
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // BoardController — punto de entrada HTTP del Modulo Dashboard para RF-ARB-07 (T3.2 / SLAC-9).
 //
 // Responsabilidad (y SOLO esta): traducir entre HTTP y el servicio.
@@ -44,8 +51,13 @@ export class BoardController {
   // cierre aparte (RF-ARB-07 4.3, contrato T3.1 seccion 1).
   // Ruta completa: PATCH /api/teams/:teamId/cards/:cardId/move  (Propuesta P2).
   // Es PATCH y no POST porque modifica una tarjeta que ya existe, no crea una nueva.
+  // Es async porque el CardMoveService real (T2.1) es asincrono (devuelve
+  // Promise<MoveResult>, pues consulta la base). Con await, este metodo espera el
+  // resultado antes de armar la respuesta; sin await se usaria una promesa sin
+  // resolver y la respuesta saldria mal (500). El stub tambien devuelve una Promise
+  // para que la firma coincida con la del servicio real.
   @Patch('move')
-  moveCard(
+  async moveCard(
     // teamId y cardId vienen en la ruta (Propuesta P2). El contrato exige que toda
     // operacion reciba teamId y que la busqueda filtre por equipo (RN-01); de eso se
     // encarga el servicio/repositorio, aqui solo se leen y se pasan.
@@ -58,6 +70,10 @@ export class BoardController {
   ) {
     // 1. Validacion de entrada. Si algo no cumple, parse* lanza ValidationError y el
     //    filtro global (AppExceptionFilter) lo convierte en HTTP 400 (INVALID_INPUT).
+    //    Se validan tambien teamId y cardId: con formato no-UUID, el repositorio real
+    //    haria fallar a PostgreSQL con un 500; aqui se corta antes con un 400 limpio.
+    this.parseId(teamId, 'equipo');
+    this.parseId(cardId, 'tarjeta');
     const targetColumn = this.parseColumn(body?.targetColumn);
     const position = this.parsePosition(body?.position);
 
@@ -68,7 +84,8 @@ export class BoardController {
 
     // 3. Delegar la decision al servicio. El servicio aplica RN-12 (si el destino es
     //    DONE) y devuelve un MoveResult; este controlador no sabe como lo decide.
-    const result = this.cardMoveService.moveCard(teamId, cardId, targetColumn, position);
+    //    await: el servicio real es asincrono (consulta la base).
+    const result = await this.cardMoveService.moveCard(teamId, cardId, targetColumn, position);
 
     // 4. Traducir el MoveResult al JSON del contrato (T3.1, seccion 4.4):
     //    outcome = MOVED si se movio, BLOCKED si RN-12 lo impidio; pendingCount es el
@@ -84,11 +101,27 @@ export class BoardController {
   // Convierte el valor recibido en una Column valida o rechaza con 400. Acepta solo
   // los tres valores del enum (TO_DO, IN_PROGRESS, DONE); cualquier otro texto, un
   // numero o la ausencia del campo son INVALID_INPUT (contrato T3.1, seccion 4.6).
+  //
+  // Se compara contra Object.values(Column), NO con `value in Column`: el operador
+  // `in` tambien encuentra propiedades heredadas de Object ("toString", "constructor",
+  // "valueOf"), que pasarian la validacion y llegarian al servicio como columnas
+  // falsas. Object.values devuelve solo los tres valores reales del enum.
   private parseColumn(value: unknown): Column {
-    if (typeof value !== 'string' || !(value in Column)) {
+    const columnValues: string[] = Object.values(Column);
+    if (typeof value !== 'string' || !columnValues.includes(value)) {
       throw new ValidationError('La columna destino no es válida');
     }
     return value as Column;
+  }
+
+  // Comprueba que un identificador de ruta tenga forma de UUID; si no, rechaza con 400.
+  // 'nombre' solo arma el mensaje (equipo / tarjeta). Se valida aqui, antes de llamar al
+  // servicio, para que un valor mal formado no llegue al repositorio real y cause un 500
+  // de PostgreSQL (CN-2 de la revision de T3.1).
+  private parseId(value: string, nombre: string): void {
+    if (!uuidPattern.test(value)) {
+      throw new ValidationError(`El identificador de ${nombre} no es válido`);
+    }
   }
 
   // Convierte el valor recibido en una posicion valida o rechaza con 400. Rango
