@@ -22,7 +22,8 @@ export class AppExceptionFilter implements ExceptionFilter {
     }
 
     if (exception instanceof NotFoundError) {
-      response.status(404).json({ error: exception.message });
+      // Cuerpo { code, error } exigido por el contrato T3.1: el cliente decide por el code.
+      response.status(404).json({ code: exception.code, error: exception.message });
       return;
     }
 

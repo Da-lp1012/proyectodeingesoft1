@@ -26,11 +26,11 @@ function fakeHost(): { host: ArgumentsHost; result: { status?: number; body?: un
 describe('AppExceptionFilter', () => {
   const filter = new AppExceptionFilter();
 
-  it('NotFoundError -> 404 con el mensaje', () => {
+  it('NotFoundError -> 404 con { code, error } (contrato T3.1)', () => {
     const { host, result } = fakeHost();
-    filter.catch(new NotFoundError('La tarjeta no existe'), host);
+    filter.catch(new NotFoundError('CARD_NOT_FOUND', 'La tarjeta no existe'), host);
     expect(result.status).toBe(404);
-    expect(result.body).toEqual({ error: 'La tarjeta no existe' });
+    expect(result.body).toEqual({ code: 'CARD_NOT_FOUND', error: 'La tarjeta no existe' });
   });
 
   it('ValidationError -> 400 (no cambia)', () => {
@@ -40,10 +40,19 @@ describe('AppExceptionFilter', () => {
     expect(result.body).toEqual({ error: 'dato invalido' });
   });
 
-  it('HttpException conserva su propio codigo', () => {
+  it('HttpException conserva su propio codigo y su cuerpo', () => {
     const { host, result } = fakeHost();
     filter.catch(new HttpException('rechazado', 409), host);
     expect(result.status).toBe(409);
+    // cuerpo string -> se envuelve como { error }
+    expect(result.body).toEqual({ error: 'rechazado' });
+  });
+
+  it('HttpException con cuerpo objeto lo conserva tal cual', () => {
+    const { host, result } = fakeHost();
+    filter.catch(new HttpException({ code: 'X', error: 'y' }, 422), host);
+    expect(result.status).toBe(422);
+    expect(result.body).toEqual({ code: 'X', error: 'y' });
   });
 
   it('error desconocido -> 500 sin filtrar detalle', () => {

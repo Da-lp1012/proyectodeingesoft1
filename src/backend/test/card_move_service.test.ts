@@ -101,6 +101,22 @@ describe('CardMoveService.moveCard (RF-ARB-07 / RN-12)', () => {
     expect(repo.updates).toEqual([{ cardId: 'P', column: Column.IN_PROGRESS, position: 1 }]);
   });
 
+  it('mover a una columna distinta de Hecho NO lee las subtareas (D2 3.2)', async () => {
+    const repo = new InMemoryCardRepository([card('P', Column.TO_DO)], {
+      P: [card('S1', Column.TO_DO)],
+    });
+    // espia findDirectSubtasks para comprobar que no se invoca cuando el destino no es DONE
+    let subtaskReads = 0;
+    const original = repo.findDirectSubtasks.bind(repo);
+    repo.findDirectSubtasks = async (id: string) => {
+      subtaskReads += 1;
+      return original(id);
+    };
+
+    await buildService(repo).moveCard('equipoA', 'P', Column.IN_PROGRESS, 1);
+    expect(subtaskReads).toBe(0);
+  });
+
   it('lanza NotFoundError si la tarjeta no existe', async () => {
     const repo = new InMemoryCardRepository([]);
     await expect(

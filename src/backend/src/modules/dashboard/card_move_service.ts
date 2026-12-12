@@ -18,7 +18,11 @@ import { CardRepository, cardRepositoryToken } from './card_repository';
 @Injectable()
 export class CardMoveService {
   constructor(
-    private readonly rule: CompletionRule,
+    // @Inject explicito en los dos parametros: el proyecto corre con tsx (esbuild), que
+    // no emite la metadata de tipos, asi que Nest no puede resolver las dependencias solo
+    // por el tipo. Sin esto, la app no arranca al registrar el modulo (igual que en los
+    // controladores del walking skeleton).
+    @Inject(CompletionRule) private readonly rule: CompletionRule,
     @Inject(cardRepositoryToken) private readonly cards: CardRepository,
   ) {}
 
@@ -39,7 +43,8 @@ export class CardMoveService {
     const card = await this.cards.findById(teamId, cardId);
     if (card === null) {
       // CARD_NOT_FOUND: no existe o es de otro equipo (RN-01, RN-06). No se guarda nada.
-      throw new NotFoundError('La tarjeta no existe');
+      // El code 'CARD_NOT_FOUND' es el del contrato T3.1; el filtro responde 404 { code, error }.
+      throw new NotFoundError('CARD_NOT_FOUND', 'La tarjeta no existe');
     }
 
     // RF-KAN-04: la regla de cierre solo aplica al mover a Hecho. Otras columnas se guardan directo.
