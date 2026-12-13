@@ -10,8 +10,7 @@
 //  - Árbol de ejemplo: Sección 6.6.
 //  - Casos de movimiento y error: Secciones 7.7, 8 y 9.
 //
-// Depende de propuestas del contrato aún no aprobadas ([P2], [P4], [P5], [P8],
-// [P13]). Si el contrato cambia, estos ejemplos se ajustan o el archivo se
+// Si el contrato cambia, estos ejemplos se ajustan o el archivo se
 // elimina cuando exista el backend real (T3.2). NO es código de producción y
 // NO debe integrarse en la aplicación.
 //
@@ -158,6 +157,10 @@ function moveResponse(cardId: string): Response {
 
 let originalFetch: typeof globalThis.fetch | null = null;
 
+// Última cabecera `Authorization` recibida por el mock (CV-1), o `null` si no
+// llegó ninguna. Sirve para comprobar que el cliente envía el token.
+export let lastAuthorizationHeader: string | null = null;
+
 /**
  * Reemplaza `globalThis.fetch` por el mock. Una ruta que contenga `network-down`
  * simula un fallo de red (el `fetch` lanza); una que contenga `malformed-tree`
@@ -168,6 +171,10 @@ export function installTreeMock(): void {
   originalFetch = globalThis.fetch;
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = typeof input === 'string' ? input : input.toString();
+
+    // Registra la cabecera `Authorization` recibida, para comprobar que el
+    // cliente la envía (CV-1). Queda disponible en `lastAuthorizationHeader`.
+    lastAuthorizationHeader = new Headers(init?.headers).get('Authorization');
 
     // Fallo de red simulado (contrato 8.3, paso 1).
     if (url.includes('network-down')) {
@@ -185,6 +192,24 @@ export function installTreeMock(): void {
     // Árbol malformado: 200 cuyo cuerpo no cumple la Sección 4 (contrato 8.3).
     if (url.includes('malformed-tree') && url.endsWith('/cards')) {
       return json([{ foo: 1 }, null, 7], 200);
+    }
+
+    // Árbol con un nodo que no cumple la Sección 4.2 (CV-2): la lista es un
+    // array de objetos, pero un nodo no tiene `title` ni `parentId` y trae
+    // `position: 0` y `pendingChildrenCount: -1`. Debe tratarse como error
+    // genérico, no aceptarse.
+    if (url.includes('invalid-nodes-tree') && url.endsWith('/cards')) {
+      return json(
+        [
+          {
+            id: '0c000000-0000-4000-8000-000000000001',
+            column: 'TO_DO',
+            position: 0,
+            pendingChildrenCount: -1,
+          },
+        ],
+        200,
+      );
     }
 
     // GET del árbol (contrato 6).
@@ -231,4 +256,5 @@ export const mockData = {
   networkDownTeam: 'network-down',
   malformedTreeTeam: 'malformed-tree',
   noResponseTeam: 'no-response',
+  invalidNodesTreeTeam: 'invalid-nodes-tree',
 } as const;
