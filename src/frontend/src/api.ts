@@ -51,8 +51,7 @@ export async function createItem(title: string): Promise<Item> {
 // secciones 4 (tipos), 6 (consulta del árbol), 7 (movimiento), 8 (catálogo de
 // errores y reglas de interpretación del cliente) y 9 (ejemplos).
 //
-// IMPORTANTE — El contrato de T3.1 sigue en revisión (PR #33). Lo que depende
-// de una propuesta [Pn] o de una pregunta abierta [OQ-n] puede cambiar; se
+// IMPORTANTE — Lo que depende de una propuesta [Pn] o de una pregunta abierta [OQ-n] puede cambiar; se
 // marca en el punto donde aplica. Todo lo que puede cambiar con poco costo está
 // concentrado aquí (rutas en `apiRoutes`, códigos en `ErrorCode`, textos en
 // `userMessages`) para que un ajuste del contrato toque un solo lugar.
@@ -201,19 +200,50 @@ export interface RequestState {
 
 export const initialRequestState: RequestState = { isLoading: false, errorMessage: null };
 
+// --- Identificación temporal (contrato 3; ADR 0007) -------------------------
+//
+// En este incremento no hay login: toda petición se identifica con la cabecera
+// `Authorization: Bearer <token>` (contrato 3, §6.6, §7.2; ADR 0007). El token
+// es un token de desarrollo que el servidor mapea a un usuario de prueba.
+//
+// El token se lee de `import.meta.env.VITE_DEV_AUTH_TOKEN`, definido en la
+// configuración local de entorno (no en el código ni en el repositorio).
+//
+// Nota: el contrato v0.6 no definía cómo obtiene el navegador este token; esa
+// omisión es un pendiente de la definición original, no de T5.1 (ver documento
+// 04, Sección 11.2, T5.1-Q6).
+function devAuthToken(): string | undefined {
+  const token = import.meta.env?.VITE_DEV_AUTH_TOKEN;
+  return token ? token : undefined;
+}
+
+// Construye las cabeceras de una petición añadiendo `Authorization` si hay token.
+function buildHeaders(base?: HeadersInit): Headers {
+  const headers = new Headers(base);
+  const token = devAuthToken();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  return headers;
+}
+
 // --- Tiempo límite de las peticiones ----------------------------------------
 
 const requestTimeoutMs = 10000;
 
 /**
- * `fetch` con un tiempo límite. Si se agota, aborta la petición; el `catch` de
- * quien llama lo recibe como una excepción, igual que un fallo de red.
+ * `fetch` con un tiempo límite y la cabecera `Authorization` del mecanismo
+ * temporal (contrato 3; ADR 0007). Si se agota el tiempo, aborta la petición;
+ * el `catch` de quien llama lo recibe como una excepción, igual que un fallo de
+ * red.
  */
 async function fetchWithTimeout(input: string, init?: RequestInit): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
   try {
-    return await fetch(input, { ...init, signal: controller.signal });
+    return await fetch(input, {
+      ...init,
+      headers: buildHeaders(init?.headers),
+      signal: controller.signal,
+    });
   } finally {
     clearTimeout(timer);
   }
@@ -241,15 +271,25 @@ async function httpErrorMessage(response: Response): Promise<string> {
   return response.status >= 500 ? userMessages.SERVER : userMessages.GENERIC;
 }
 
-// Comprueba la forma mínima de un nodo del árbol (contrato 4.2): sin estos
-// campos el componente fallaría al leerlos. 
+// Comprueba la forma completa de un nodo del árbol contra la Sección 4.2 del
+// contrato: los seis campos, con sus tipos y restricciones. Una 200 cuya lista
+// tenga un nodo que no cumpla esto se trata como error genérico (contrato 8.3).
+// Validar los seis evita que un `parentId` o un `title` ausente llegue a T4.1
+// como si fuera un dato real de una respuesta incompleta (corrección CV-2).
 function isCardNode(value: unknown): value is CardNode {
   if (typeof value !== 'object' || value === null) return false;
   const node = value as Record<string, unknown>;
   return (
     typeof node.id === 'string' &&
+    (node.parentId === null || typeof node.parentId === 'string') &&
+    typeof node.title === 'string' &&
     (node.column === 'TO_DO' || node.column === 'IN_PROGRESS' || node.column === 'DONE') &&
-    typeof node.pendingChildrenCount === 'number'
+    typeof node.position === 'number' &&
+    Number.isInteger(node.position) &&
+    node.position >= 1 &&
+    typeof node.pendingChildrenCount === 'number' &&
+    Number.isInteger(node.pendingChildrenCount) &&
+    node.pendingChildrenCount >= 0
   );
 }
 
