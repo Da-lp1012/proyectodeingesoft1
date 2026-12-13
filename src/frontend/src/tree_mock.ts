@@ -109,13 +109,13 @@ const cases: Record<string, MoveCase> = {
     status: 400,
     body: { code: 'INVALID_INPUT', error: 'position debe ser un entero entre 1 y 2147483647' },
   },
-  // 401 UNAUTHENTICATED (contrato 9.9) [Propuesta P8].
+  // 401 UNAUTHENTICATED (contrato 9.9, P8 decidida en v0.6).
   'mock-401': {
     kind: 'error',
     status: 401,
     body: { code: 'UNAUTHENTICATED', error: 'No hay una sesion activa' },
   },
-  // 403 ACCESS_DENIED (contrato 9.10) [Propuesta P13].
+  // 403 ACCESS_DENIED (contrato 9.10, P13 decidida en v0.6).
   'mock-403': {
     kind: 'error',
     status: 403,
