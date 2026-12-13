@@ -188,7 +188,7 @@ Las funciones **no lanzan** excepción ante errores de negocio ni ante el bloque
 
 ### 8.1 `fetchTree(teamId): Promise<TreeResult>`
 
-`GET /api/teams/{teamId}/cards` **[Propuesta P2]** (la ruta de la consulta del árbol aún no está aprobada). Devuelve la lista de `CardNode` o un `error`. Valida que la respuesta sea una lista cuyos nodos tengan la forma mínima del contrato; si no, error genérico. Clasifica según la Sección 5.
+GET /api/teams/{teamId}/cards [Decisión P2 en v0.6] (ruta aprobada por el revisor). Devuelve la lista de CardNode o un error. Valida que la respuesta sea una lista cuyos nodos cumplan la forma de la Sección 4.2 del contrato (seis campos, CV-2); si no, error genérico. Clasifica según la Sección 5.
 
 ### 8.2 `moveCard(teamId, cardId, request): Promise<MoveCardResult>`
 
@@ -199,7 +199,7 @@ Las funciones **no lanzan** excepción ante errores de negocio ni ante el bloque
 - `devAuthToken()` lee `import.meta.env.VITE_DEV_AUTH_TOKEN`. `buildHeaders` añade `Authorization: Bearer <token>` cuando hay token; `fetchWithTimeout` aplica esto a **las dos** funciones, en un solo lugar.
 - Si no hay token, no se envía la cabecera: el servidor decide (401 cuando el guard de autenticación esté activo). El cliente ya traduce `UNAUTHENTICATED` a su mensaje (Sección 6).
 - **El token no vive en el código ni en el repositorio**: se define en la configuración local de entorno. El prefijo `VITE_` hace que Vite lo exponga en el JavaScript del navegador, así que esto vale **solo** para el token de desarrollo del ADR 0007, no para credenciales reales.
-- **Pendiente de configuración (no es código de T5.1):** para que el token llegue, hay que definir `VITE_DEV_AUTH_TOKEN` en el `.env` local del frontend y, si se ejecuta con Docker Compose, pasarlo al contenedor `web` (hoy `src/docker-compose.yml` no lo propaga). Esos archivos son configuración compartida del equipo; su cambio se consulta antes de tocarlos (ver Sección 11.2, T5.1-Q6).
+- **Estado de CV-1 — corregido en código, pendiente en entorno** El cliente ya envía la cabecera. Falta la configuración del entorno: definir VITE_DEV_AUTH_TOKEN en el .env local del frontend y propagarlo al contenedor web en `src/docker-compose.yml` (hoy no lo hace). Mientras eso no se complete, CV-1 no se ha verificado contra el backend real: lo probado es el comportamiento del cliente con respuestas simuladas, no el flujo de extremo a extremo con el guard del servidor. Esos archivos son configuración compartida del equipo y no se modifican unilateralmente (T5.1-Q6).
 
 ---
 
@@ -299,7 +299,7 @@ Con el contrato v0.6, P2, P4, P5, P8 y P13 pasaron de propuesta a decisión; el 
 |---|---|---|
 | T5.1-Q1 | Nombres finales de las props de estado de carga y error | **[Por acordar]** con T4.2; hoy `isLoading` y `errorMessage` |
 | T5.1-Q2 | Textos finales de los mensajes de usuario | Se aprueban en el PR (revisor Hare) |
-| T5.1-Q6 | De dónde obtiene el navegador el token de desarrollo y cómo llega al contenedor | El cliente ya lee `import.meta.env.VITE_DEV_AUTH_TOKEN` (CV-1). Falta definir `VITE_DEV_AUTH_TOKEN` en el `.env` local del frontend y, con Docker Compose, propagarlo al servicio `web` en `src/docker-compose.yml`. Son archivos de configuración compartida: **pendiente de confirmar** antes de modificarlos. El contrato v0.6 no fijó cómo obtiene el navegador el token; es un pendiente de la definición original, no de T5.1 |
+| T5.1-Q6 | De dónde obtiene el navegador el token de desarrollo y cómo llega al contenedor | CV-1 está corregido en código (el cliente envía Authorization). Pendiente de entorno y sin verificar en real: falta definir VITE_DEV_AUTH_TOKEN en el .env del frontend y propagarlo al servicio web de `src/docker-compose.yml`. Son archivos de configuración compartida: no se modifican unilateralmente (acordado con el revisor). La verificación de extremo a extremo queda pendiente de completar esa configuración.
 
 ### 11.3 Propuestas
 
