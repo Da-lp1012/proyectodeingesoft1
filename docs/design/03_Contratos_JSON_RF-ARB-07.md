@@ -5,7 +5,7 @@
 |                         |                                                                                   |
 |-------------------------|-----------------------------------------------------------------------------------|
 | **Ticket**              | T3.1 (Jira `SLAC-7`) — Definir y publicar contratos JSON para endpoints de RF-ARB-07 |
-| **Autor**               | Hare Zeiyiukuin Atehortua Rincon, único autor y responsable de T3.1. *El texto original del ticket dice "en conjunto con Deisy"; se corrige en Jira (Sección 11.4)* |
+| **Autor**               | Hare Zeiyiukuin Atehortua Rincon, único autor y responsable de T3.1. |
 | **Revisión y aprobación** | Deisy Viviana Lara Sisa, revisora. Su aprobación cierra T3.1 (Sección 12.1)     |
 | **Consultas puntuales** | David, Fredy y Silvana, solo en los puntos que afectan a sus tickets (Sección 12.1). Su aprobación no es un requisito para cerrar T3.1 |
 | **Estado**              | **Aprobado** por la revisora el 12/12/2026 (Sección 12.1). Estado de cada sección en la tabla siguiente |
