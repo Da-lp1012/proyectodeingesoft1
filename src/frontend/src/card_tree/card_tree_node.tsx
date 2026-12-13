@@ -1,6 +1,7 @@
 import { type CardCategory, categoryLabels, columnLabels } from './card_category';
 import type { TreeNodeInfo } from './card_tree_build';
 import { CategoryIcon, WarningIcon } from './card_tree_icons';
+import type { CardTreeNodeData } from './card_tree_types';
 
 /**
  * Papel de la tarjeta respecto a la selección actual (interacción local de presentación).
@@ -14,6 +15,8 @@ export interface CardTreeNodeProps {
   highlight?: CardHighlight;
   /** La rama de esta tarjeta está plegada. */
   isCollapsed?: boolean;
+  /** T4.2: el boton "Cerrar" emite el nodo. Conectar con la API es T5.2 (Deisy). */
+  onCloseNode?: (node: CardTreeNodeData) => void;
 }
 
 const categoryModifier: Record<CardCategory, string> = {
@@ -55,7 +58,7 @@ function anomalyText(info: TreeNodeInfo): { label: string; detail: string } | nu
 
 // Una tarjeta del bosque. Componente de presentación: recibe los datos ya calculados y no
 // conoce su posición, la API ni el estado de la aplicación.
-export function CardTreeNode({ info, category, highlight = 'none', isCollapsed = false }: CardTreeNodeProps) {
+export function CardTreeNode({ info, category, highlight = 'none', isCollapsed = false, onCloseNode }: CardTreeNodeProps) {
   const { node } = info;
   const isRealRoot = info.rootKind === 'real';
   const anomaly = anomalyText(info);
@@ -137,7 +140,7 @@ export function CardTreeNode({ info, category, highlight = 'none', isCollapsed =
           a la misma columna no está definido (OQ-2).
         */}
         {node.column !== 'DONE' && (
-          <button type="button" className="card-tree-close">
+          <button type="button" className="card-tree-close" onClick={() => onCloseNode?.(node)}>
             Cerrar
           </button>
         )}
