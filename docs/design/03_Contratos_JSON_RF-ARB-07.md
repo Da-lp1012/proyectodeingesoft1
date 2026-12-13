@@ -8,31 +8,31 @@
 | **Autor**               | Hare Zeiyiukuin Atehortua Rincon, único autor y responsable de T3.1. *El texto original del ticket dice "en conjunto con Deisy"; se corrige en Jira (Sección 11.4)* |
 | **Revisión y aprobación** | Deisy Viviana Lara Sisa, revisora. Su aprobación cierra T3.1 (Sección 12.1)     |
 | **Consultas puntuales** | David, Fredy y Silvana, solo en los puntos que afectan a sus tickets (Sección 12.1). Su aprobación no es un requisito para cerrar T3.1 |
-| **Estado**              | Candidata, pendiente de la aprobación de la revisora. Estado de cada sección en la tabla siguiente |
-| **Fecha**               | 29/11/2026 (primera publicación en el PR #33). Revisión v0.5: 08/12 |
-| **Ubicación**           | `docs/design/03_Contratos_JSON_RF-ARB-07.md` (PR #33, abierto) **[Propuesta P11]**. Se confirma cuando la revisora apruebe el PR |
+| **Estado**              | **Aprobado** por la revisora el 12/12/2026 (Sección 12.1). Estado de cada sección en la tabla siguiente |
+| **Fecha**               | 29/11/2026 (primera publicación en el PR #33). Revisión v0.5: 08/12/2026. Revisión v0.6: 12/12/2026 |
+| **Ubicación**           | `docs/design/03_Contratos_JSON_RF-ARB-07.md` (PR #33) **[Decisión P11]** |
 | **Código de referencia**| Rama `main`, contrastada en el commit `0fdef20` (fusión del PR #36). Incluye el walking skeleton (filtro global de excepciones, controladores base, proxy de Vite y `api.ts`), el esquema SQL de RF-ARB-07 (PR #30, ajustado por el PR #34) y `PgCardRepository` (PR #36). Este contrato no toma como fuente ningún código sin fusionar; el código de PR abiertos se cita solo como **[Estado del código]** (Sección 2.1). Las rutas de archivo usan la raíz `src/` actual; el renombrado a `app/` está pendiente de confirmación. |
 | **Relación con el diseño y la implementación** | Según los tickets, T3.1 bloquea a T2.1, T3.2, T4.1 y T5.1. Este contrato se deriva de D1, D2 y RF-ARB-07. Donde precisa algo que D1 y D2 no definen, la diferencia, su propuesta y el documento que habría que actualizar están en la Sección 2.3: el contrato no modifica D1 ni D2 por sí solo. Si el código difiere del contrato, se corrige el código o se propone un cambio al contrato |
 
 **Estado por sección**
 
-| Sección | Estado | Ya definido para implementar | Depende de decisiones pendientes |
+| Sección | Estado | Definido para implementar | Abierto fuera del contrato |
 |---|---|---|---|
-| 0. Metadatos | Candidata | Autoría, revisión y Jira `SLAC-7` | Ubicación (P11); aprobación de la revisora |
-| 1. Alcance | Candidata | Las dos operaciones del contrato | Contrato del evento en tiempo real (P9, seguimiento en la Sección 11.6); respuesta sin sesión (P8) |
-| 2. Fuentes y trazabilidad | Candidata | Fuentes contrastadas con `main` (`0fdef20`), estado de los PR citados, diferencias con D1 y D2 y sus propuestas (Sección 2.3) | Aceptación de cada propuesta de la Sección 2.3 por la revisora |
-| 3. Convenciones generales | Candidata | Prefijo `/api`, JSON, `camelCase`, identidad desde la sesión, valores de columna, `teamId` y `cardId` en la ruta del movimiento | Ruta de la consulta del árbol (P2) |
-| 4. Tipos | Candidata | `Column`, `MoveCardRequest` (con la regla de `position`), `MoveCardResponse` | `CardNode.pendingChildrenCount` (P4), formato `ErrorResponse` (P5), códigos 400 y 403 (P13), 401 (P8) |
-| 5. Estados | Candidata | Columnas, subtareas pendientes, cuándo se aplica RN-12 | Categorías ABIERTO, BLOQUEADO y CERRADO (interpretación de los tickets; dependen de P4); padre en `DONE` con pendientes (OQ-3) |
-| 6. Consulta del árbol | Candidata | Campos de `CardNode` y obligaciones del servidor sobre la respuesta, con lo que la base garantiza y lo que depende de RN-06 y RN-11 | Ruta (P2), lista plana (P3), `pendingChildrenCount` (P4), orden (P14), formato de error (P5), 400 y 403 (P13), 401 (P8); OQ-10 |
-| 7. Movimiento | Candidata | `PATCH` y su ruta, petición y respuesta, `BLOCKED` con HTTP 200, RN-12, orden de evaluación, `CARD_NOT_FOUND` con HTTP 404 y sus dos formas de traducción, regla de `position` (validación de la API y `CHECK` de la base), convención de cierre y correspondencia con `MoveResult` | Formato de error (P5), 400 y 403 (P13), 401 (P8), evento en tiempo real (P9); OQ-2, OQ-3 y OQ-4 (atomicidad: condición vigente, mecanismo pendiente) |
-| 8. Catálogo de errores | Candidata | Códigos de error, orden en que se evalúan, respuestas sin `code` y reglas de interpretación del cliente | Formato `{ code, error }` (P5), 400 y 403 (P13), 401 (P8) |
-| 9. Ejemplos completos | Candidata | Casos de AC-ARB-07.1 a AC-ARB-07.4, movimiento fuera de `DONE`, árbol con subtareas de segundo nivel y errores 400, 401, 403 y 404 | Rutas (P2), `pendingChildrenCount` (P4), formato de error (P5), 401 (P8), 400 y 403 (P13), orden (P14) |
-| 10. Correspondencia con el diseño | Candidata | Implicaciones del contrato para cada frente, contrastadas con `main` (`0fdef20`) | Lectura del árbol en el servidor (P4); atomicidad (OQ-4) |
-| 11. Decisiones pendientes | Candidata | Lista consolidada de lo pendiente y de lo cerrado; seguimiento del evento en tiempo real (11.6) | — |
-| 12. Registro de aprobaciones y cambios | Candidata | Historial de versiones y consultas puntuales | Aprobación de la revisora |
+| 0. Metadatos | Aprobada | Autoría, revisión, Jira `SLAC-7` y ubicación (P11) | — |
+| 1. Alcance | Aprobada | Las dos operaciones del contrato; respuesta sin sesión y su mecanismo temporal (P8) | Contrato del evento en tiempo real (P9, seguimiento en la Sección 11.6) |
+| 2. Fuentes y trazabilidad | Aprobada | Fuentes contrastadas con `main` (`0fdef20`), estado de los PR citados, diferencias con D1 y D2 y sus propuestas D-1 a D-5, aceptadas (Sección 2.3) | Trasladar las propuestas aceptadas a D1 y D2 (Sección 11.4) |
+| 3. Convenciones generales | Aprobada | Prefijo `/api`, JSON, `camelCase`, identidad desde la sesión con el mecanismo temporal de tokens de desarrollo, valores de columna, `teamId` y `cardId` en la ruta de las dos operaciones (P2) | — |
+| 4. Tipos | Aprobada | `Column`, `MoveCardRequest` (con la regla de `position`), `MoveCardResponse`, `CardNode.pendingChildrenCount` (P4), formato `ErrorResponse` (P5), códigos 400, 401 y 403 (P8 y P13) | — |
+| 5. Estados | Aprobada | Columnas, subtareas pendientes, cuándo se aplica RN-12; categorías ABIERTO, BLOQUEADO y CERRADO (interpretación de los tickets, con `pendingChildrenCount` de P4) | Padre en `DONE` con pendientes (OQ-3) |
+| 6. Consulta del árbol | Aprobada | Ruta (P2), lista plana (P3), campos de `CardNode`, cálculo de `pendingChildrenCount` por capas (P4), orden (P14), obligaciones del servidor sobre la respuesta, formato de error y códigos 400, 401 y 403 | OQ-10 |
+| 7. Movimiento | Aprobada | `PATCH` y su ruta, petición y respuesta, `BLOCKED` con HTTP 200, RN-12, orden de evaluación, `CARD_NOT_FOUND` con HTTP 404 y sus dos formas de traducción, regla de `position` (validación de la API y `CHECK` de la base), convención de cierre, correspondencia con `MoveResult`, formato de error y códigos 400, 401 y 403 | Evento en tiempo real (P9); OQ-2, OQ-3 y OQ-4 (atomicidad: condición vigente, mecanismo pendiente) |
+| 8. Catálogo de errores | Aprobada | Códigos de error con su formato `{ code, error }` (P5) y sus códigos HTTP (P8 y P13), orden en que se evalúan, respuestas sin `code` y reglas de interpretación del cliente | — |
+| 9. Ejemplos completos | Aprobada | Casos de AC-ARB-07.1 a AC-ARB-07.4, movimiento fuera de `DONE`, árbol con subtareas de segundo nivel y errores 400, 401, 403 y 404 | — |
+| 10. Correspondencia con el diseño | Aprobada | Implicaciones del contrato para cada frente, contrastadas con `main` (`0fdef20`); reparto de la lectura del árbol (P4) y de la identificación temporal (P8) | Atomicidad (OQ-4) |
+| 11. Decisiones pendientes | Aprobada | Lista consolidada de lo pendiente y de lo cerrado; seguimiento del evento en tiempo real (11.6) | — |
+| 12. Registro de aprobaciones y cambios | Aprobada | Aprobación de la revisora, historial de versiones y consultas puntuales | — |
 
-*Candidata: revisada por el autor y lista para la revisión. Ninguna sección está aprobada todavía: todas quedan sujetas a la aprobación de la revisora (Sección 12.1), y lo que depende de una propuesta cambia si esta no se acepta.*
+*Aprobada: la revisora aprobó el documento el 12/12/2026 (Sección 12.1). La última columna recoge lo que sigue abierto fuera del contrato: preguntas de D2 (OQ), el evento en tiempo real (P9) y acciones en otros documentos. Nada de eso cambia las peticiones ni las respuestas definidas aquí.*
 
 **Decisiones cerradas en esta versión**
 
@@ -44,8 +44,16 @@
 | — | Convención temporal para elegir `position` al cerrar una tarjeta | 7.4 |
 | P2 (movimiento) | `PATCH /api/teams/{teamId}/cards/{cardId}/move`. El método lo confirmó el responsable de T3.2 | 7.1 |
 | P10 | La revisora aprueba T3.1; los demás integrantes se consultan en los puntos que les afectan | 0, 12.1 |
+| P4 | El repositorio lee las tarjetas del equipo, el servicio calcula `pendingChildrenCount` con `CompletionRule` y el controlador arma el JSON | 6.2, 10.1 |
+| P5 | Todos los errores de negocio responden `{ "code": "...", "error": "..." }`; el cliente decide por `code` | 4.5, 8 |
+| P8 | Sin identificación válida, HTTP 401 con `UNAUTHENTICATED`. Mecanismo temporal para este incremento: tokens de desarrollo en la cabecera `Authorization` | 3, 4.6, 7.2 |
+| P13 | HTTP 400 para `INVALID_INPUT` y HTTP 403 para `ACCESS_DENIED` | 4.6, 8 |
+| P2 (consulta del árbol) | `GET /api/teams/{teamId}/cards`, con `teamId` en la ruta | 6.1 |
+| P3 | Respuesta del árbol: lista plana sin envoltorio, con todas las tarjetas del equipo | 6.2 |
+| P14 | Orden de los nodos: `column` (`TO_DO`, `IN_PROGRESS`, `DONE`), luego `position`, luego `id` | 6.4 |
+| P11 | Ubicación `docs/design/03_Contratos_JSON_RF-ARB-07.md` | 0 |
 
-*P11 (ubicación del documento) figuraba como cerrada en la v0.4. Vuelve a estar pendiente: el PR #33 sigue abierto y ninguna aprobación confirma la ruta (Sección 11.1).*
+*Todas las decisiones de esta tabla quedan aprobadas con la aprobación del documento por la revisora (12/12/2026; Sección 12.1). Solo P9, el evento en tiempo real, queda como seguimiento fuera de este contrato (Sección 11.6).*
 
 **Marcas usadas en este documento**
 
@@ -58,6 +66,8 @@
 | **[Esperado]** | Comportamiento esperado de NestJS, Express, Vite o TypeScript que no se ha ejecutado en este proyecto |
 | **[Decisión del contrato]** | Definido por este documento a partir de las fuentes, donde estas no lo fijan. Es vinculante para la implementación una vez aprobado el documento (Sección 12.1) |
 | **[Propuesta Pn]** | Pendiente de aprobación (Sección 11) |
+| **[Decisión Pn]** | Propuesta aprobada por la revisora y vinculante para la implementación (Sección 11.5) |
+| **[Propuesta Pn]** (en esta versión) | Solo queda P9, el evento en tiempo real: es un seguimiento fuera de este contrato (Sección 11.6) |
 | **[Interpretación]** | Lectura propuesta de un ticket; ninguna fuente de diseño la define |
 | **[Pendiente OQ-n]** | Depende de una pregunta abierta de D2 §5 |
 | **[Por confirmar]** | Supuesto que debe confirmar el responsable del dato |
@@ -77,7 +87,7 @@
 | Tema | Motivo |
 |---|---|
 | Contrato definitivo del evento en tiempo real "tarjeta movida" | **Sigue siendo un requisito funcional** del proyecto: paso 5 del flujo principal de RF-ARB-07 §4.3 ("muestra el cambio a los demás miembros") y RF-KAN-05, con el tiempo máximo que fija el requisito no funcional RNF-REN-02. El diseño lo recoge en la postcondición de D2 §3.1. No se define aquí porque es un aviso que envía el servidor por WebSocket, no una petición ni una respuesta HTTP, y faltan decisiones técnicas para fijar su formato. La propuesta inicial y su seguimiento están en la Sección 11.6 **[Propuesta P9]** |
-| Mecanismo de sesión y autenticación | Es una capacidad del Módulo Users (D2 A-2) y está pendiente de OQ-1. Este documento solo propone cómo responde la API cuando no hay sesión **[Propuesta P8]** |
+| Mecanismo definitivo de sesión y autenticación (login) | Es una capacidad del Módulo Users (D2 A-2) y sigue pendiente de OQ-1. Este documento fija cómo responde la API cuando no hay identificación válida y el mecanismo **temporal** que se usa en este incremento (Sección 3) **[Decisión P8]** |
 | Crear, editar o eliminar tarjetas, y cambiar su padre | No forman parte de RF-ARB-07 ni del ticket T3.1 |
 | Política para un padre en `DONE` con subtareas pendientes | Es OQ-3 de D2. Este documento describe cuándo ocurre (Sección 5.5) pero no lo resuelve |
 | Indicador de progreso (RF-ARB-05), colores (RF-ARB-13), responsable y fecha límite | No los pide RF-ARB-07 ni el ticket T3.1 |
@@ -130,7 +140,7 @@
 | La sesión ya está verificada cuando una operación llega al servidor | D2 A-2 | Diseño |
 | `teamId` se envía en cada solicitud y toda consulta filtra por equipo | D2 §1, decisión de interacción; D2 §3.4 | Diseño |
 | Movimiento con `PATCH`, y `teamId` y `cardId` en su ruta | Sección 2.3 (D-4). Método confirmado por el responsable de T3.2 | **[Decisión del contrato]** |
-| Ruta de la consulta del árbol, con `teamId` en la ruta | Sección 2.3 (D-1 y D-4) | **[Propuesta P2]** |
+| Ruta de la consulta del árbol, con `teamId` en la ruta | Sección 2.3 (D-1 y D-4) | **[Decisión P2]** |
 | Valores de columna y su correspondencia con la base | D2 §3, convenciones; D1 §3.2 (`Column`); modelo entidad-relación (`Tarjeta.columna`) | Diseño |
 | Identificadores como cadenas, `uuid` en la base | D2 A-6 | Diseño |
 | Respuesta con `outcome` y `pendingCount`; `pendingCount` es 0 si `MOVED` y 1 o más si `BLOCKED` | D2 §3.1 (Output); D2 §3.2 (Output) | Diseño |
@@ -170,11 +180,11 @@ D1 y D2 definen la operación de movimiento como clases y operaciones independie
 
 | ID | Tema | Qué dicen D1 y D2 | Propuesta del contrato | Secciones | Documento a actualizar si se acepta |
 |---|---|---|---|---|---|
-| D-1 | Lectura del árbol | No existe ninguna operación de lectura del árbol | `GET` con una lista plana de `CardNode` | 4.2, 6 | D2 §3 (contrato de la nueva operación); D1 §3.2 según lo que se decida sobre P4 |
+| D-1 | Lectura del árbol | No existe ninguna operación de lectura del árbol | `GET` con una lista plana de `CardNode` | 4.2, 6 | D2 §3 (contrato de la nueva operación); D1 §3.2: la operación de lectura del repositorio y el tipo de fila del árbol que añade P4 (Sección 10.1) |
 | D-2 | `position` | Es un `Integer` "dentro de la columna"; sus valores válidos y el reacomodo están abiertos (OQ-5) | Entero de 1 a 2 147 483 647, sin reacomodo, con orden determinista y convención de cierre | 6.4, 7.3, 7.4 | D2 §5 (cerrar OQ-5); D2 §3.1 (Input) y §3.7 |
 | D-3 | Código HTTP de `BLOCKED` | `BLOCKED` es un resultado, no un fallo, pero no tiene código HTTP | HTTP 200 con `outcome` y `pendingCount` | 4.4, 7.6 | D2 §3.1 (Output); diagrama 04; tickets T2.1 y T3.1 |
 | D-4 | Rutas y métodos | No hay rutas ni métodos HTTP | `GET /api/teams/{teamId}/cards` y `PATCH /api/teams/{teamId}/cards/{cardId}/move` | 3, 6.1, 7.1 | D2 §3.1 y la nueva operación de D-1 |
-| D-5 | Otros vínculos con HTTP | D2 define los fallos `INVALID_INPUT`, `ACCESS_DENIED` y `CARD_NOT_FOUND` sin código HTTP ni cuerpo, y no define el caso sin sesión | 400, 403 y 404; 401 sin sesión; formato `{ code, error }` | 4.5, 4.6, 8 | Depende de P5, P8 y P13, que este documento deja abiertas (Sección 11.1) |
+| D-5 | Otros vínculos con HTTP | D2 define los fallos `INVALID_INPUT`, `ACCESS_DENIED` y `CARD_NOT_FOUND` sin código HTTP ni cuerpo, y no define el caso sin sesión | 400, 403 y 404; 401 sin sesión; formato `{ code, error }` | 4.5, 4.6, 8 | D2 §3.1 (Failure outcomes): códigos HTTP y cuerpo. Cerrada con P5, P8 y P13 (Sección 11.5) |
 
 #### D-1. Lectura del árbol
 
@@ -182,10 +192,10 @@ D1 y D2 definen la operación de movimiento como clases y operaciones independie
 |---|---|
 | Qué establecen D1 y D2 | `CardRepository` ofrece `findById`, `findDirectSubtasks` y `updateColumn` (D1 §3.2). `Card` solo tiene `id`, `teamId`, `column` y `position`, y omite el título a propósito (D1 §3.2). Las siete operaciones de D2 §3 sirven al movimiento. D2 §2.2 acepta que obtener todo el árbol "pedirá consultas recursivas" |
 | Qué falta | El ticket T3.1 pide consultar el árbol, y T4.1 tiene que mostrar la jerarquía. No hay operación, estructura de respuesta ni datos de título y padre en `Card` |
-| Propuesta | `GET /api/teams/{teamId}/cards` responde HTTP 200 con una lista de `CardNode` (`id`, `parentId`, `title`, `column`, `position`, `pendingChildrenCount`): todas las tarjetas del equipo, sin anidar, en el orden de la Sección 6.4 y con los errores de la Sección 6.7. **Qué capa calcula `pendingChildrenCount` no se decide aquí (P4)** |
+| Propuesta | `GET /api/teams/{teamId}/cards` responde HTTP 200 con una lista de `CardNode` (`id`, `parentId`, `title`, `column`, `position`, `pendingChildrenCount`): todas las tarjetas del equipo, sin anidar, en el orden de la Sección 6.4 y con los errores de la Sección 6.7. El reparto entre capas para calcular `pendingChildrenCount` es P4 (Sección 10.1) |
 | Justificación | **Lista plana frente a árbol anidado.** (1) Coincide con cómo se guarda la jerarquía (`padre_id`) y se obtiene con una sola consulta filtrada por equipo, sin la recursión que D2 §2.2 identifica como costo. (2) El tipo `CardNode` no es recursivo, lo que simplifica `api.ts`. (3) Tras un movimiento, el cliente localiza un nodo por `id` en lugar de recorrer niveles. (4) La misma lista trae `column` y `position`, así que también sirve para una vista por columnas. El árbol anidado ahorra la reconstrucción en el cliente, pero esa reconstrucción es una sola pasada lineal (Sección 6.5), mientras que anidar obliga al servidor a construir la recursión y a cliente y servidor a manejar un tipo recursivo |
-| Impacto | **Frontend:** tipo `CardNode` y reconstrucción del árbol (Sección 6.5). **Backend:** una ruta nueva en el controlador y una lectura que `CardRepository` no ofrece hoy; su diseño interno depende de P4. **Persistencia:** consulta por `equipo_id` con `titulo`, `padre_id`, `columna` y `posicion`, con el orden de columnas explícito (Sección 6.4) |
-| Documento a actualizar | D2 §3: contrato de la operación de lectura. D1 §3.2: solo si la decisión sobre P4 añade una operación al repositorio o un tipo nuevo |
+| Impacto | **Frontend:** tipo `CardNode` y reconstrucción del árbol (Sección 6.5). **Backend:** una ruta nueva en el controlador, una lectura del repositorio que hoy no existe y un cálculo en el servicio, según P4 (Sección 10.1). **Persistencia:** consulta por `equipo_id` con `titulo`, `padre_id`, `columna` y `posicion`, con el orden de columnas explícito (Sección 6.4) |
+| Documento a actualizar | D2 §3: contrato de la operación de lectura. D1 §3.2: la operación de lectura del repositorio y el tipo de fila del árbol que añade P4 |
 
 #### D-2. `position`
 
@@ -217,7 +227,7 @@ D1 y D2 definen la operación de movimiento como clases y operaciones independie
 |---|---|
 | Qué establecen D1 y D2 | Nombres y parámetros de las operaciones (`requestMoveCard(teamId, cardId, targetColumn, position, userId)`), sin rutas ni métodos. D2 §1 exige que el cliente envíe `teamId` en cada solicitud, sin decir dónde |
 | Qué falta | La ruta, el método y la ubicación de cada parámetro |
-| Propuesta | `GET /api/teams/{teamId}/cards` **[Propuesta P2]** y `PATCH /api/teams/{teamId}/cards/{cardId}/move` **[Decisión del contrato]**, con `targetColumn` y `position` en el cuerpo |
+| Propuesta | `GET /api/teams/{teamId}/cards` **[Decisión P2]** y `PATCH /api/teams/{teamId}/cards/{cardId}/move` **[Decisión del contrato]**, con `targetColumn` y `position` en el cuerpo |
 | Justificación | **Prefijo `/api`:** el proxy de Vite solo reenvía esas rutas, y el skeleton usa `@Controller('api/items')` **[Código]**. **`teamId` en la ruta:** el `GET` no tiene cuerpo, y en las dos operaciones la comprobación de membresía lee el equipo del mismo sitio. La ruta anidada expresa que las tarjetas pertenecen a un equipo (D2 §2.3). **`PATCH`:** modifica parcialmente una tarjeta que ya existe, en su columna y su posición; lo confirmó el responsable de T3.2. **Subrecurso `/move`:** la operación aplica una regla de negocio y puede no modificar nada (`BLOCKED`), así que se nombra como acción y no como una edición genérica de la tarjeta. Así queda libre `PATCH /api/teams/{teamId}/cards/{cardId}` para editar otros campos en el futuro. **Alternativa:** `PATCH /api/teams/{teamId}/cards/{cardId}` con el mismo cuerpo |
 | Coherencia con el backend | En NestJS, las dos operaciones pueden vivir en un controlador con el prefijo común `api/teams/:teamId/cards`, usando `@Get()` y `@Patch(':cardId/move')`. **[Estado del código]** El borrador de T3.2 (PR #35) declara `@Controller('api/teams/:teamId/cards/:cardId')` con `@Patch('move')`: su ruta coincide con este contrato. Para añadir el `GET` al mismo controlador habría que pasar al prefijo común |
 | Impacto | **Backend:** rutas del controlador. **Frontend:** URLs de `api.ts`. **Persistencia:** ninguno |
@@ -235,8 +245,9 @@ D1 y D2 definen la operación de movimiento como clases y operaciones independie
 | Identificadores | Cadenas. Se entiende por "mal formado" un valor que no es un UUID: es la lectura de D2 A-6, que los define como `uuid` en la base. Un identificador ausente o mal formado produce `INVALID_INPUT` (D2 §3.1, fallos) | Diseño, con la interpretación indicada |
 | Fechas | ISO 8601, si alguna respuesta las incluye. Ninguna respuesta de este contrato las incluye | **[Código]** (`item_model.ts`) |
 | Identidad del solicitante | La obtiene el servidor a partir de la sesión. Ninguna petición incluye `userId`; si un cliente lo envía, el servidor lo ignora | D2 A-2; D2 §3.1 |
+| Identificación temporal en este incremento | Mientras no exista el login del Módulo Users (OQ-1), toda petición se identifica con la cabecera `Authorization: Bearer <token>`. El servidor tiene en su configuración (`.env`, variable `DEV_AUTH_TOKENS`) la correspondencia entre cada token de desarrollo y el `userId` de un usuario de prueba. Sin cabecera, o con un token que no está en esa lista, responde 401 `UNAUTHENTICATED`. Con un token válido, el `userId` asociado actúa como el de la sesión. Reglas: (1) los tokens solo viven en el `.env`, nunca en el código ni en el repositorio; (2) si `DEV_AUTH_TOKENS` no está definida, el servidor no acepta ningún token, de modo que el mecanismo no funciona fuera del entorno de desarrollo; (3) el cliente no elige su identidad: presenta una credencial que solo el servidor valida; (4) cuando exista el login, se sustituye este mecanismo sin cambiar la cabecera ni las respuestas | **[Decisión P8]** |
 | Equipo | Cada operación recibe `teamId`, y toda lectura y escritura filtra por él | D2 §1 |
-| Ubicación de `teamId` y `cardId` | En la ruta. Movimiento: **[Decisión del contrato]**. Consulta del árbol: **[Propuesta P2]** | Sección 2.3 (D-4) |
+| Ubicación de `teamId` y `cardId` | En la ruta. Movimiento: **[Decisión del contrato]**. Consulta del árbol: **[Decisión P2]** | Sección 2.3 (D-4) |
 | Columnas | El cliente solo envía y recibe los valores de la Sección 4.1 (`TO_DO`, `IN_PROGRESS`, `DONE`). Los valores de la base (`por_hacer`, `en_progreso`, `hecho`) son internos del servidor y nunca aparecen en una petición ni en una respuesta. Un valor de la base enviado por el cliente, por ejemplo `"hecho"`, es `INVALID_INPUT` | La regla: D2 §3, convenciones. La traducción ya está implementada en el servidor: `columnToDb` y `dbToColumn` en `pg_card_repository.ts`, L26–38 **[Código]**. El comentario del esquema (`001_rf_arb_07.sql`, L71–73) también ubica esa traducción en `PgCardRepository` |
 
 ---
@@ -258,7 +269,7 @@ Cadena con uno de estos tres valores: `"TO_DO"`, `"IN_PROGRESS"`, `"DONE"` (D1 �
 | `title` | string | Sí | Título de la tarjeta | `Tarjeta.titulo` |
 | `column` | `Column` | Sí | Columna actual | `Tarjeta.columna` |
 | `position` | integer ≥ 1 | Sí | Posición dentro de su columna. El cliente la necesita para armar una petición de movimiento válida (Secciones 4.3 y 7.4). Puede repetirse entre tarjetas de una misma columna (Sección 7.3) | `Tarjeta.posicion`; D2 §3.1. El mínimo 1 lo garantiza la base: `CHECK (posicion >= 1)` **[Código]** |
-| `pendingChildrenCount` | integer ≥ 0 | Sí | Número de subtareas **directas** de esta tarjeta que no están en `DONE` en el momento de la lectura. **No incluye** subtareas de niveles inferiores. Se calcula en el servidor y se informa con su valor real **también cuando la tarjeta está en `DONE`** (Sección 5.5) **[Propuesta P4]** | Calculado (D2 §2.1) |
+| `pendingChildrenCount` | integer ≥ 0 | Sí | Número de subtareas **directas** de esta tarjeta que no están en `DONE` en el momento de la lectura. **No incluye** subtareas de niveles inferiores. Se calcula en el servidor y se informa con su valor real **también cuando la tarjeta está en `DONE`** (Sección 5.5) **[Decisión P4]** | Calculado (D2 §2.1) |
 
 *`teamId` no se incluye en cada nodo porque identifica al equipo de toda la consulta.*
 
@@ -266,13 +277,13 @@ Cadena con uno de estos tres valores: `"TO_DO"`, `"IN_PROGRESS"`, `"DONE"` (D1 �
 
 *`pendingChildrenCount` cuenta **solo los hijos directos** que no están en `DONE`. Una nieta o cualquier descendiente de un nivel inferior no se suma, aunque esté pendiente. Es la misma definición de "subtarea pendiente" que aplica RN-12 (RF-ARB-07 §2; Sección 5.2).*
 
-*Estado del código: en `main` no existe ninguna lectura del árbol ni ningún cálculo de `pendingChildrenCount`. `PgCardRepository` (PR #36) solo lee `id`, `equipo_id`, `columna` y `posicion` (`CardRow`, L42–47), y ninguna de sus tres operaciones devuelve todas las tarjetas de un equipo ni su título o su padre **[Código]**. Este contrato define la forma del JSON; qué capa consulta los datos y cuál calcula el conteo es P4 (Sección 10.1).*
+*Estado del código: en `main` no existe ninguna lectura del árbol ni ningún cálculo de `pendingChildrenCount`. `PgCardRepository` (PR #36) solo lee `id`, `equipo_id`, `columna` y `posicion` (`CardRow`, L42–47), y ninguna de sus tres operaciones devuelve todas las tarjetas de un equipo ni su título o su padre **[Código]**. Según P4, el repositorio lee las tarjetas, el servicio calcula el conteo reutilizando `CompletionRule` y el controlador arma este JSON (Sección 10.1).*
 
 *`pendingChildrenCount` es **informativo**: describe el estado en el momento de la lectura. La decisión de RN-12 la toma el servidor cuando recibe el movimiento (ADR 0003), y el valor puede haber cambiado entre la lectura y el intento de cierre.*
 
 *Nombre del campo **[Decisión del contrato]**: se llama `pendingChildrenCount`, y no `pendingCount`, porque mide algo distinto de `MoveCardResponse.pendingCount` (Sección 4.4). Así cada tipo del cliente (`frontend/src/api.ts`) tiene un campo con un único significado. Se usa "pending" y no "open" porque "subtarea pendiente" es el término de RF-ARB-07 §2 y porque ABIERTO es una de las categorías de la Sección 5.4, con otro significado.*
 
-*La forma de la respuesta del árbol (lista de nodos, orden y garantías sobre `parentId`) se define en la Sección 6 **[Propuesta P3]**.*
+*La forma de la respuesta del árbol (lista de nodos, orden y garantías sobre `parentId`) se define en la Sección 6 **[Decisión P3]**.*
 
 ### 4.3 `MoveCardRequest` — cuerpo de la petición de movimiento
 
@@ -313,7 +324,7 @@ Cadena con uno de estos tres valores: `"TO_DO"`, `"IN_PROGRESS"`, `"DONE"` (D1 �
 | `code` | `ErrorCode` | Identifica el fallo para que el cliente decida cómo actuar |
 | `error` | string | Descripción técnica, para registro y depuración |
 
-*Formato **[Propuesta P5]**.*
+*Formato **[Decisión P5]**.*
 
 > **Diferencia con el walking skeleton.** En `src/frontend/src/api.ts`, la propiedad `error` se muestra directamente al usuario (comentario: "La API manda `{ error }` en los 400; se muestra tal cual al usuario") **[Código]**. En este contrato, `error` es una descripción **técnica** y **no** debe mostrarse al usuario. El texto visible lo redacta la interfaz a partir de `code` (RNF-USA-04; ticket T5.1). Se conserva el nombre `error` porque coincide con los cuerpos que ya produce el filtro global.
 
@@ -328,16 +339,16 @@ Cadena con uno de estos tres valores: `"TO_DO"`, `"IN_PROGRESS"`, `"DONE"` (D1 �
 
 *Esta tabla describe el filtro tal como está en `main`, más el cambio que propone el PR #27. Con él, un error que no sea `HttpException` ni `ValidationError` llega como 500. Eso no implica que el servicio de dominio deba lanzar excepciones HTTP: el servicio no conoce HTTP (D1 §4), y la traducción corresponde a la capa HTTP, ya sea el filtro global o el controlador. Las dos formas válidas para `CARD_NOT_FOUND` están en la Sección 7.6; este documento no asigna quién las implementa.*
 
-**Implementado frente a lo que pide el contrato.** Ninguna implementación disponible produce todavía el formato `{ code, error }`:
+**Cambios obligatorios en la implementación.** El formato `{ code, error }` es una decisión aprobada (P5). Ninguna implementación disponible lo produce todavía, así que estas diferencias **deben corregirse**:
 
-| Fallo | Contrato (formato **[Propuesta P5]**) | Implementación disponible | Diferencia |
+| Fallo | Contrato | Implementación disponible | Qué falta |
 |---|---|---|---|
-| `INVALID_INPUT` | 400 `{ "code": "INVALID_INPUT", "error": "..." }` | `ValidationError` → 400 `{ error }` (`main`). El borrador de T3.2 la usa para la columna y la posición (PR #35, abierto) | Falta `code` |
-| `CARD_NOT_FOUND` | 404 `{ "code": "CARD_NOT_FOUND", "error": "..." }` | `NotFoundError` → 404 `{ error }` (PR #27, abierto) | El código HTTP coincide; falta `code` |
-| `ACCESS_DENIED` | 403 `{ "code": "ACCESS_DENIED", "error": "..." }` | Ninguna. En el PR #35 la comprobación de membresía figura como pendiente | Sin implementar |
-| `UNAUTHENTICATED` | 401 `{ "code": "UNAUTHENTICATED", "error": "..." }` | Ninguna. `main` no tiene sesión ni autenticación | Sin implementar |
+| `INVALID_INPUT` | 400 `{ "code": "INVALID_INPUT", "error": "..." }` | `ValidationError` → 400 `{ error }` (`main`). El borrador de T3.2 la usa para la columna, la posición y los identificadores (PR #35, abierto) | Añadir `code` |
+| `CARD_NOT_FOUND` | 404 `{ "code": "CARD_NOT_FOUND", "error": "..." }` | `NotFoundError` → 404 `{ error }` (PR #27, abierto) | El código HTTP coincide; añadir `code` |
+| `ACCESS_DENIED` | 403 `{ "code": "ACCESS_DENIED", "error": "..." }` | Ninguna. En el PR #35 la comprobación de membresía figura como pendiente | Implementar (Sección 10.3) |
+| `UNAUTHENTICATED` | 401 `{ "code": "UNAUTHENTICATED", "error": "..." }` | Ninguna. `main` no tiene sesión ni autenticación | Implementar el mecanismo temporal de la Sección 3 |
 
-*Mantener o retirar `code` (P5) está pendiente de discusión en clase. Este documento conserva el formato propuesto y no lo da por aprobado. Si se retira `code`, cambian las Secciones 4.5, 6.7, 7.6, 7.7, 8 y 9, y el cliente ya no podrá distinguir `CARD_NOT_FOUND` de una ruta inexistente por `code`: las dos respuestas son 404 (Sección 8.2). Si se mantiene, alguna pieza de la capa HTTP (el filtro global o el controlador) tiene que añadir `code` a las respuestas de `ValidationError` y `NotFoundError`.*
+*Cómo añadir `code`: el contrato exige la respuesta, no el mecanismo. Lo recomendable es que los errores de dominio lleven su código (por ejemplo, `ValidationError` con `INVALID_INPUT` y `NotFoundError` con `CARD_NOT_FOUND`) y que el filtro global, que es el único punto donde los errores se convierten en respuestas HTTP, responda `{ code, error }`. El filtro está en `common/` y lo comparten todos los módulos, así que el cambio debe hacerlo **una sola persona** para que todos los errores salgan con el mismo formato (Sección 11.4).*
 
 **Respuestas de error que no traen `code`.** Además de lo anterior, el cliente puede recibir errores que no siguen el formato `ErrorResponse`:
 
@@ -354,14 +365,16 @@ Cadena con uno de estos tres valores: `"TO_DO"`, `"IN_PROGRESS"`, `"DONE"` (D1 �
 
 | Valor | HTTP | Respaldo |
 |---|---|---|
-| `INVALID_INPUT` | 400 | El fallo: D2 §3.1. El código HTTP: convención del código actual (`ValidationError` → 400) **[Código]**; ninguna fuente de diseño lo fija **[Propuesta P13]** |
-| `UNAUTHENTICATED` | 401 | **[Propuesta P8]**. Ver la nota siguiente |
-| `ACCESS_DENIED` | 403 | El fallo: D2 §3.1. El código HTTP no lo fija ninguna fuente **[Propuesta P13]** |
+| `INVALID_INPUT` | 400 | El fallo: D2 §3.1. El código HTTP: convención del código actual (`ValidationError` → 400) **[Código]**; ninguna fuente de diseño lo fija **[Decisión P13]** |
+| `UNAUTHENTICATED` | 401 | **[Decisión P8]**. Ver la nota siguiente |
+| `ACCESS_DENIED` | 403 | El fallo: D2 §3.1. El código HTTP no lo fija ninguna fuente **[Decisión P13]** |
 | `CARD_NOT_FOUND` | 404 | El fallo: D2 §3.1. El código HTTP: ticket T3.1 **[Ticket]** |
 
-*Sobre `UNAUTHENTICATED`: no es un fallo de las operaciones de D2. D2 A-2 supone que, cuando una operación llega al servidor, la sesión ya fue verificada y se conoce el `userId`, y deja esa verificación como capacidad del Módulo Users. La ausencia de sesión ocurre **antes** de la operación y **no equivale** al ejemplo "`userId` ausente → `INVALID_INPUT`" de D2 §3.1, que describe un parámetro interno de `requestMoveCard`, no una petición del cliente. Este contrato propone responderla con 401 y `UNAUTHENTICATED`, pero su comportamiento real depende de cómo se defina el mecanismo de sesión **[Pendiente OQ-1]**.*
+*Sobre `UNAUTHENTICATED`: no es un fallo de las operaciones de D2. D2 A-2 supone que, cuando una operación llega al servidor, la sesión ya fue verificada y se conoce el `userId`, y deja esa verificación como capacidad del Módulo Users. La ausencia de sesión ocurre **antes** de la operación y **no equivale** al ejemplo "`userId` ausente → `INVALID_INPUT`" de D2 §3.1, que describe un parámetro interno de `requestMoveCard`, no una petición del cliente. El contrato la responde con 401 y `UNAUTHENTICATED` **[Decisión P8]**. En este incremento, "sin sesión" significa "sin un token de desarrollo válido en la cabecera `Authorization`" (Sección 3). El login definitivo sigue pendiente de OQ-1 y no cambiará esta respuesta.*
 
-*Significado HTTP que conserva el contrato: 401 indica que no hay una sesión válida y 403, que hay sesión pero el usuario no es miembro del equipo. **Estado:** `main` no implementa la sesión ni la comprobación de membresía **[Código]**, y los PR #27 y #35 tampoco: el servicio de T2.1 supone que la membresía ya se comprobó y el controlador de T3.2 la deja como pendiente **[Estado del código]**. Por eso hoy no se pueden verificar los escenarios 401 y 403. El mecanismo temporal para probarlos está pendiente de discusión en clase. Este documento no lo define.*
+*Por qué 400 y 403 **[Decisión P13]**: 400 agrupa toda entrada inválida, incluido el JSON mal formado que NestJS ya responde con 400; usar 422 obligaría al cliente a tratar dos códigos para casos casi iguales. 403 significa que hay usuario identificado pero sin permiso sobre el equipo. No se usa 404 para ocultar el equipo porque el contrato ya responde 403 tanto si el equipo no existe como si el usuario no es miembro (D2 §3.3): nadie puede averiguar qué equipos existen, y 404 queda solo para `CARD_NOT_FOUND`.*
+
+*Estado del código: `main` no implementa la identificación ni la comprobación de membresía **[Código]**, y los PR #27 y #35 tampoco: el servicio de T2.1 supone que la membresía ya se comprobó y el controlador de T3.2 la deja como pendiente **[Estado del código]**. El reparto para implementarlas está en la Sección 10.3.*
 
 *El detalle de cada fallo (cuándo ocurre, orden de evaluación y estado en que deja los datos) se documenta en la Sección 8.*
 
@@ -410,7 +423,7 @@ Los tickets T1.1 y T4.1 hablan de los estados "abierto", "bloqueado (por hijos)"
 
 **Límites de esta clasificación:**
 
-- **Solo se puede calcular si el árbol trae `pendingChildrenCount` [Propuesta P4].** Sin ese campo, el contrato solo permite distinguir CERRADO de no cerrado.
+- **Solo se puede calcular si el árbol trae `pendingChildrenCount` [Decisión P4].** Sin ese campo, el contrato solo permite distinguir CERRADO de no cerrado.
 - **Solo es válida para la última lectura del árbol.** Un movimiento puede cambiar el `pendingChildrenCount` de otra tarjeta (el padre de la tarjeta movida, si esta entra o sale de `DONE`), y la respuesta de movimiento no informa ese cambio (Sección 4.4). Lo que sí se mantiene: un movimiento no cambia las subtareas de la tarjeta movida, porque solo modifica su columna y su posición (D2 §3.1, invariante I-2).
 - Cómo y cuándo obtiene el cliente un árbol actualizado no lo define esta sección.
 
@@ -434,7 +447,7 @@ El paso 6 del ejemplo muestra que el endpoint de movimiento de este contrato per
 Este contrato **solo** establece cómo se representa:
 
 - La tarjeta padre sigue en la categoría CERRADO, porque la decide `column`.
-- En la siguiente lectura del árbol, su `pendingChildrenCount` se informa con el valor real, por ejemplo `1` **[Propuesta P4]**.
+- En la siguiente lectura del árbol, su `pendingChildrenCount` se informa con el valor real, por ejemplo `1` **[Decisión P4]**.
 
 Este contrato **no** define ninguna política para resolver la inconsistencia: ni impedir la reapertura, ni mover al padre, ni marcarlo de otra forma. Esa decisión corresponde a OQ-3.
 
@@ -446,8 +459,8 @@ Este contrato **no** define ninguna política para resolver la inconsistencia: n
 
 | Elemento | Especificación | Respaldo |
 |---|---|---|
-| Método y ruta | `GET /api/teams/{teamId}/cards` | **[Propuesta P2]** |
-| Parámetro de ruta | `teamId` (string, UUID): equipo cuyo árbol se consulta | D2 §1, decisión de interacción. Su ubicación en la ruta: **[Propuesta P2]** |
+| Método y ruta | `GET /api/teams/{teamId}/cards` | **[Decisión P2]** |
+| Parámetro de ruta | `teamId` (string, UUID): equipo cuyo árbol se consulta | D2 §1, decisión de interacción. Su ubicación en la ruta: **[Decisión P2]** |
 | Cuerpo de la petición | Ninguno | — |
 | Parámetros de consulta | Ninguno. Este contrato no define filtros ni paginación | — |
 | Identidad | Se toma de la sesión; la petición no incluye `userId` | D2 A-2 |
@@ -458,12 +471,12 @@ Este contrato **no** define ninguna política para resolver la inconsistencia: n
 
 **HTTP 200** con una lista de `CardNode` (Sección 4.2):
 
-- Contiene **todas** las tarjetas del equipo `teamId`: las raíces y las subtareas de cualquier nivel **[Propuesta P3]**.
-- La jerarquía se expresa con `parentId`, no anidando unos nodos dentro de otros **[Propuesta P3]**.
-- La respuesta es la lista misma, sin un objeto que la envuelva. Así lo hace hoy el skeleton en `GET /api/items` **[Código]** (`item_controller.ts`, `list()`). Esta elección forma parte de **[Propuesta P3]**.
+- Contiene **todas** las tarjetas del equipo `teamId`: las raíces y las subtareas de cualquier nivel **[Decisión P3]**.
+- La jerarquía se expresa con `parentId`, no anidando unos nodos dentro de otros **[Decisión P3]**.
+- La respuesta es la lista misma, sin un objeto que la envuelva. Así lo hace hoy el skeleton en `GET /api/items` **[Código]** (`item_controller.ts`, `list()`). Esta elección forma parte de **[Decisión P3]**.
 - Si el equipo no tiene tarjetas, la respuesta es `[]`.
 
-**`pendingChildrenCount` en cada nodo [Propuesta P4]:**
+**`pendingChildrenCount` en cada nodo [Decisión P4]:**
 
 - Es el número de subtareas **directas** de ese nodo, es decir, los nodos cuyo `parentId` es su `id`, que tienen `column` distinto de `DONE`.
 - **No incluye** subtareas de niveles inferiores: una nieta pendiente no aumenta el `pendingChildrenCount` de su abuela.
@@ -480,16 +493,16 @@ Estas condiciones son **obligaciones del servidor** según el contrato. La últi
 | Todas las tarjetas pertenecen al equipo `teamId` | D2 §1, decisión de interacción; D2 §3.1, invariante I-4 | La consulta que filtre por `equipo_id`, que todavía no existe (Sección 10.1). El índice `ix_tarjetas_equipo_id` la soporta (`001_rf_arb_07.sql`, L102) **[Código]** |
 | Todo `parentId` distinto de `null` es el `id` de una tarjeta existente | Modelo entidad-relación (`Tarjeta.padre_id`) | **La base:** clave foránea de `padre_id` con `ON DELETE SET NULL` (`001_rf_arb_07.sql`, L80). Al eliminar un padre, sus hijas quedan como raíces y no apuntan a una tarjeta borrada **[Código]** |
 | Ningún nodo es su propio padre | RN-11 | **La base:** `ck_tarjetas_padre_distinto` (`001_rf_arb_07.sql`, L93) **[Código]** |
-| Todo `parentId` distinto de `null` es el `id` de otro nodo **de la misma respuesta** | Las subtareas son del mismo equipo que su padre (RN-06) y la respuesta incluye todas las tarjetas del equipo **[Propuesta P3]** | **Una regla de negocio, no la base.** La clave foránea no comprueba que el padre sea del mismo equipo. D2 §2.4 asigna RN-06 a la lógica del Módulo Dashboard, y la clave foránea compuesta que lo reforzaría es una propuesta sin aprobar (OQ-10) |
+| Todo `parentId` distinto de `null` es el `id` de otro nodo **de la misma respuesta** | Las subtareas son del mismo equipo que su padre (RN-06) y la respuesta incluye todas las tarjetas del equipo **[Decisión P3]** | **Una regla de negocio, no la base.** La clave foránea no comprueba que el padre sea del mismo equipo. D2 §2.4 asigna RN-06 a la lógica del Módulo Dashboard, y la clave foránea compuesta que lo reforzaría es una propuesta sin aprobar (OQ-10) |
 | No hay ciclos: siguiendo `parentId` desde cualquier nodo se llega a una raíz | RN-11; D1 §3.2 (una tarjeta tiene como máximo un padre) | **Una regla de negocio, no la base.** El `CHECK` solo impide el ciclo de longitud 1; el propio esquema aclara que los ciclos más largos (A → B → A) son lógica de servicio (`001_rf_arb_07.sql`, L90–92). D2 §2.4 asigna RN-11 al Módulo Dashboard, al cambiar el padre (CU-21) |
-| El `pendingChildrenCount` de cada nodo es igual al número de nodos de la misma respuesta cuyo `parentId` es su `id` y cuyo `column` no es `DONE`. Solo cuenta las subtareas directas, no las de niveles inferiores | La definición: RF-ARB-07 §2; D2 §3.5 ("sin nietas"). Que el campo exista y se calcule en el servidor: **[Propuesta P4]**. Que coincida con los nodos de la respuesta se deduce de la fila sobre RN-06 y de que la respuesta incluye todas las tarjetas del equipo **[Propuesta P3]** | Sin implementar (Sección 4.2) |
-| `pendingChildrenCount` se calcula en el momento de la lectura, también para las tarjetas en `DONE` | **[Propuesta P4]**; Secciones 4.2 y 5.5 | Sin implementar |
+| El `pendingChildrenCount` de cada nodo es igual al número de nodos de la misma respuesta cuyo `parentId` es su `id` y cuyo `column` no es `DONE`. Solo cuenta las subtareas directas, no las de niveles inferiores | La definición: RF-ARB-07 §2; D2 §3.5 ("sin nietas"). Que el campo exista y se calcule en el servidor: **[Decisión P4]**. Que coincida con los nodos de la respuesta se deduce de la fila sobre RN-06 y de que la respuesta incluye todas las tarjetas del equipo **[Decisión P3]** | Sin implementar (Sección 4.2) |
+| `pendingChildrenCount` se calcula en el momento de la lectura, también para las tarjetas en `DONE` | **[Decisión P4]**; Secciones 4.2 y 5.5 | Sin implementar |
 
 **Estado de RN-06 y RN-11 en el código.** En `main` no hay ninguna operación que cree tarjetas o cambie su padre, y por lo tanto tampoco hay código que aplique RN-06 o RN-11 al escribir **[Código]**. Mientras no exista, las dos condiciones marcadas como "regla de negocio" no están garantizadas por ninguna pieza implementada: dependen de que todas las rutas de escritura que se añadan las apliquen, y de que los datos de prueba cargados directamente en la base las respeten.
 
 *Consecuencia para RN-12: `PgCardRepository.findDirectSubtasks` filtra solo por `padre_id`, no por equipo (`pg_card_repository.ts`, L76–82) **[Código]**. Es coherente con D2 §3.5, porque se invoca después de que `findById` confirmó la tarjeta en el equipo. Pero si RN-06 no se cumpliera, una subtarea de otro equipo contaría como pendiente al cerrar el padre. Respetar RN-06 sostiene tanto esta respuesta como RN-12.*
 
-### 6.4 Orden de los nodos **[Propuesta P14]**
+### 6.4 Orden de los nodos **[Decisión P14]**
 
 La respuesta tiene un orden determinista, definido por tres claves:
 
@@ -533,7 +546,7 @@ Identificadores usados en los ejemplos de las Secciones 6 y 7 (valores ilustrati
 GET /api/teams/0a000000-0000-4000-8000-00000000000a/cards HTTP/1.1
 ```
 
-*Las credenciales de sesión no se muestran porque su mecanismo está pendiente de OQ-1.*
+*Todas las peticiones de este contrato llevan la cabecera `Authorization: Bearer <token>` del mecanismo temporal de la Sección 3. Se omite en los ejemplos por brevedad.*
 
 **Respuesta: HTTP 200**
 
@@ -593,9 +606,9 @@ Orden de evaluación: sesión, entrada y membresía. Como no hay una tarjeta con
 
 | Paso | Condición | HTTP | `code` | Respaldo |
 |---|---|---|---|---|
-| 1 | No hay sesión | 401 | `UNAUTHENTICATED` | **[Propuesta P8]**; depende de OQ-1 |
-| 2 | `teamId` no es un UUID | 400 | `INVALID_INPUT` | Validación de entrada (RNF-SEG-03). Que vaya antes de la membresía se toma por analogía con D2 §3.1, porque D2 no define esta operación. El código HTTP: **[Propuesta P13]** |
-| 3 | El usuario no es miembro del equipo, o el equipo no existe | 403 | `ACCESS_DENIED` | RN-01 y D2 §1 (toda operación de Dashboard verifica la membresía antes de ejecutarse); D2 §3.3 (equipo inexistente = ausente). El código HTTP: **[Propuesta P13]** |
+| 1 | No hay sesión: falta la cabecera `Authorization` o el token no es válido (Sección 3) | 401 | `UNAUTHENTICATED` | **[Decisión P8]** |
+| 2 | `teamId` no es un UUID | 400 | `INVALID_INPUT` | Validación de entrada (RNF-SEG-03). Que vaya antes de la membresía se toma por analogía con D2 §3.1, porque D2 no define esta operación. El código HTTP: **[Decisión P13]** |
+| 3 | El usuario no es miembro del equipo, o el equipo no existe | 403 | `ACCESS_DENIED` | RN-01 y D2 §1 (toda operación de Dashboard verifica la membresía antes de ejecutarse); D2 §3.3 (equipo inexistente = ausente). El código HTTP: **[Decisión P13]** |
 
 **Ejemplo: `teamId` mal formado** — `GET /api/teams/equipo-a/cards` → **HTTP 400**
 
@@ -615,19 +628,19 @@ Orden de evaluación: sesión, entrada y membresía. Como no hay una tarjeta con
 }
 ```
 
-*En todos los ejemplos, solo `code` forma parte del contrato. El texto de `error` es ilustrativo y técnico (Sección 4.5) **[Propuesta P5]**. Las respuestas sin `code` (Sección 4.5) también pueden llegar en esta operación.*
+*En todos los ejemplos, solo `code` forma parte del contrato. El texto de `error` es ilustrativo y técnico (Sección 4.5) **[Decisión P5]**. Las respuestas sin `code` (Sección 4.5) también pueden llegar en esta operación.*
 
-### 6.8 Decisiones pendientes que afectan a esta sección
+### 6.8 Decisiones que afectan a esta sección
 
-| ID | Tema | Dónde se aplica |
+| ID | Decisión | Dónde se aplica |
 |---|---|---|
 | P2 | Ruta de la consulta del árbol, con `teamId` en la ruta (Sección 2.3, D-4) | 6.1 |
 | P3 | Lista plana, sin envoltorio y con todas las tarjetas del equipo | 6.2, 6.3 |
-| P4 | `pendingChildrenCount` por nodo, calculado en el servidor, solo con subtareas directas y también en `DONE` | 6.2, 6.3 |
-| P5 | Formato de error `{ code, error }` | 6.7 |
-| P8 | 401 con `UNAUTHENTICATED` | 6.7 |
-| P13 | 400 para `INVALID_INPUT` y 403 para `ACCESS_DENIED` | 6.7 |
+| P4 | `pendingChildrenCount` por nodo, calculado en el servidor según el reparto de la Sección 10.1 | 6.2, 6.3 |
+| P5, P8 y P13 | Formato de error y códigos 400, 401 y 403 | 6.7 |
 | P14 | Orden de los nodos: `column`, luego `position`, luego `id` | 6.4 |
+
+*Todas están cerradas y aprobadas (Sección 11.5).*
 
 ---
 
@@ -649,14 +662,16 @@ Orden de evaluación: sesión, entrada y membresía. Como no hay una tarjeta con
 
 | Paso | Comprobación | Si falla | Respaldo |
 |---|---|---|---|
-| 1 | Hay sesión | 401 `UNAUTHENTICATED` | **[Propuesta P8]**. Ocurre antes de la operación (D2 A-2) |
-| 2 | `teamId` y `cardId` son UUID; `targetColumn` es uno de los tres valores; `position` cumple la regla de la Sección 7.3 | 400 `INVALID_INPUT`. No se consulta la membresía | D2 §3.1 (fallos y ejemplo "Columna inexistente"); D1 §3.4, líneas 1-2. La regla de `position`: **[Decisión del contrato]** |
-| 3 | El usuario es miembro de `teamId` | 403 `ACCESS_DENIED`. No se revela si la tarjeta existe | D2 §3.1; D1 §3.4, líneas 3-5 |
+| 1 | Hay sesión: la cabecera `Authorization` trae un token válido (Sección 3) | 401 `UNAUTHENTICATED` | **[Decisión P8]**. Ocurre antes de la operación (D2 A-2) |
+| 2 | `teamId` y `cardId` son UUID; `targetColumn` es uno de los tres valores; `position` cumple la regla de la Sección 7.3 | 400 `INVALID_INPUT`. No se consulta la membresía | D2 §3.1 (fallos y ejemplo "Columna inexistente"); D1 §3.4, líneas 1-2. La regla de `position`: **[Decisión del contrato]**. El código: **[Decisión P13]** |
+| 3 | El usuario es miembro de `teamId`, según la tabla `membresias` | 403 `ACCESS_DENIED`. No se revela si la tarjeta existe | D2 §3.1; D1 §3.4, líneas 3-5. El código: **[Decisión P13]** |
 | 4 | La tarjeta `cardId` existe en el equipo `teamId` | 404 `CARD_NOT_FOUND`, también si la tarjeta es de otro equipo | D2 §3.2; D1 §3.4 (`moveCard`, líneas 1-3); 404: **[Ticket]** |
 | 5 | Si `targetColumn` no es `DONE`: se guardan la columna y la posición | — | D2 §3.2; D1 §3.4 (`moveCard`, líneas 4-6) |
 | 6 | Si `targetColumn` es `DONE`: se aplica RN-12 (Sección 7.5) | — | D1 §3.4 (`moveCard`, líneas 7-13) |
 
-*Los pasos 2 y 3 los resuelve `BoardController` antes de invocar al servicio. El paso 4 y siguientes los resuelve `CardMoveService.moveCard` (D1 §3.3; D2 §3.2).*
+*El paso 1 lo resuelve un *guard* de NestJS en la capa compartida. Los pasos 2 y 3 los resuelve `BoardController` antes de invocar al servicio. El paso 4 y siguientes los resuelve `CardMoveService.moveCard` (D1 §3.3; D2 §3.2).*
+
+*La membresía (paso 3) **no** se comprueba en el *guard*. En NestJS los *guards* se ejecutan antes que la validación del controlador. Si comprobaran la membresía, se respondería 403 antes que 400, contra este orden, y un `teamId` mal formado llegaría a PostgreSQL y provocaría un error 500. El *guard* solo identifica al usuario (paso 1).*
 
 ### 7.3 Regla de `position` **[Decisión del contrato]**
 
@@ -685,7 +700,7 @@ Cuando el cliente cierra una tarjeta desde el árbol, o la mueve a otra columna 
 - **Ejemplo con el árbol de la Sección 6.6:** en `DONE` solo está S1, con posición 1. Cerrar Q o P se envía con `position: 2`. Mover P a `TO_DO`, donde están S2 (1) y Q (2), se envía con `position: 3`.
 - **Quién la usa:** es el criterio común para la interfaz del árbol (T4.1) y para las pruebas de integración y sus evidencias (T5.2), de modo que ambos envían exactamente la misma petición.
 - **El servidor no la comprueba:** acepta cualquier posición válida según la Sección 7.3. Una petición enviada sin la interfaz, por ejemplo desde Postman, puede usar otro valor válido.
-- **Concurrencia:** si dos miembros cierran tarjetas a la vez con el mismo árbol, ambas pueden quedar con la misma posición. Es válido (Sección 7.3) y el orden entre ellas lo fija la Sección 6.4 **[Propuesta P14]**.
+- **Concurrencia:** si dos miembros cierran tarjetas a la vez con el mismo árbol, ambas pueden quedar con la misma posición. Es válido (Sección 7.3) y el orden entre ellas lo fija la Sección 6.4 **[Decisión P14]**.
 - **Si el resultado es `BLOCKED`:** no se guarda nada; el siguiente intento recalcula la posición con un árbol actualizado.
 - **Por qué es temporal:** rige hasta que el equipo defina cómo elige el usuario la posición dentro de una columna (CU-26) y si deben reacomodarse las demás tarjetas. Cambiarla no cambia la forma de la petición.
 
@@ -718,10 +733,10 @@ Además:
 |---|---|---|---|
 | 200 | Movimiento realizado | `{ "outcome": "MOVED", "pendingCount": 0 }` | D2 §3.1 (Output) |
 | 200 | RN-12 impidió el cierre | `{ "outcome": "BLOCKED", "pendingCount": n }`, con n ≥ 1 | Que sea un resultado y no un fallo: D1 §3.2 (nota); D1 §3.3; D2 §3, convenciones; D2 §3.1 (Output). El código 200: **[Decisión del contrato]** |
-| 400 | Entrada inválida | `{ "code": "INVALID_INPUT", "error": "..." }` | **[Propuesta P13]**, **[Propuesta P5]** |
-| 401 | Sin sesión | `{ "code": "UNAUTHENTICATED", "error": "..." }` | **[Propuesta P8]**, **[Propuesta P5]** |
-| 403 | No es miembro del equipo | `{ "code": "ACCESS_DENIED", "error": "..." }` | **[Propuesta P13]**, **[Propuesta P5]** |
-| 404 | La tarjeta no existe en el equipo | `{ "code": "CARD_NOT_FOUND", "error": "..." }` | 404: **[Ticket]**. Cuerpo: **[Propuesta P5]** |
+| 400 | Entrada inválida | `{ "code": "INVALID_INPUT", "error": "..." }` | **[Decisión P13]**, **[Decisión P5]** |
+| 401 | Sin sesión | `{ "code": "UNAUTHENTICATED", "error": "..." }` | **[Decisión P8]**, **[Decisión P5]** |
+| 403 | No es miembro del equipo | `{ "code": "ACCESS_DENIED", "error": "..." }` | **[Decisión P13]**, **[Decisión P5]** |
+| 404 | La tarjeta no existe en el equipo | `{ "code": "CARD_NOT_FOUND", "error": "..." }` | 404: **[Ticket]**. Cuerpo: **[Decisión P5]** |
 | 500 | Error interno | `{ "error": "Error interno del servidor" }` | **[Código]** (`app_exception_filter.ts`) |
 
 **Los dos conteos:**
@@ -730,7 +745,7 @@ Además:
 |---|---|---|
 | Qué mide | Subtareas directas del nodo fuera de `DONE`, en el momento de la lectura | Con `BLOCKED`: subtareas directas fuera de `DONE` cuando se evaluó RN-12. Con `MOVED`: un valor fijo de 0 |
 | ¿Describe siempre las subtareas? | Sí | Solo con `BLOCKED`. Con `MOVED` y destino distinto de `DONE`, no: el servidor no las lee (D2 §3.2) |
-| Respaldo | **[Propuesta P4]** | D2 §3.1 y §3.2 (Output) |
+| Respaldo | **[Decisión P4]** | D2 §3.1 y §3.2 (Output) |
 | Uso por el cliente | Calcular las categorías de la Sección 5.4 | Armar el mensaje de `BLOCKED`. **No** debe usarse para actualizar el árbol |
 
 > **Fuentes desactualizadas que no rigen este contrato.** Para el cierre bloqueado por RN-12, estas fuentes indican otra respuesta:
@@ -749,7 +764,7 @@ Además:
 
 **Qué mecanismo corresponde a cada fallo:**
 
-- **`ValidationError` (400 con `{ error }`) solo puede usarse para `INVALID_INPUT`.** No debe usarse para `BLOCKED`, porque cambiaría el código a 400 y se perdería `pendingCount`. Tampoco para `CARD_NOT_FOUND`, porque saldría 400 en lugar de 404. Incluso para `INVALID_INPUT`, con el filtro actual la respuesta saldría sin `code` (Sección 4.5), y este contrato lo exige **[Propuesta P5]**.
+- **`ValidationError` (400 con `{ error }`) solo puede usarse para `INVALID_INPUT`.** No debe usarse para `BLOCKED`, porque cambiaría el código a 400 y se perdería `pendingCount`. Tampoco para `CARD_NOT_FOUND`, porque saldría 400 en lugar de 404. Incluso para `INVALID_INPUT`, con el filtro actual la respuesta saldría sin `code` (Sección 4.5), y este contrato lo exige **[Decisión P5]**.
 - **`CARD_NOT_FOUND` responde HTTP 404, y lo traduce la capa HTTP, no el servicio.** El servicio de dominio no conoce HTTP ni lanza excepciones HTTP (D1 §4: `CardMoveService` "no sabe nada de HTTP").
 
 **Formas válidas de traducir `CARD_NOT_FOUND`.** El contrato exige la respuesta (HTTP 404 y su cuerpo), no el mecanismo. Cualquiera de estas dos la cumple:
@@ -759,12 +774,12 @@ Además:
 | 1. Error de dominio traducido por el filtro global | El servicio lanza un error de dominio propio, sin dependencias de HTTP. El filtro global de excepciones lo reconoce y responde 404 | El servicio sigue sin conocer HTTP (D1 §4); la traducción ocurre en el filtro, que ya es el único punto donde los errores se convierten en respuestas HTTP (`app_exception_filter.ts`) |
 | 2. Traducción en el controlador | El servicio señala la tarjeta ausente (con un error de dominio o un resultado) y `BoardController` arma la respuesta 404 | Es la lectura literal de D1 §3.3: `BoardController` "arma la respuesta (`MOVED`, `BLOCKED` o `CARD_NOT_FOUND`)" |
 
-En las dos, el cuerpo es el de la Sección 8.1, cuyo formato depende de **[Propuesta P5]**. Este contrato no elige una alternativa ni asigna quién la implementa.
+En las dos, el cuerpo es el de la Sección 8.1, con `code` **[Decisión P5]**. Este contrato no elige una alternativa ni asigna quién la implementa.
 
 **Estado del código** (informativo; no es fuente del contrato):
 
 - En `main` no existe ninguna de las dos: no hay servicio de movimiento ni controlador. Sí existe `PgCardRepository.findById`, que devuelve `null` cuando la tarjeta no existe en el equipo, incluida una tarjeta de otro equipo (`pg_card_repository.ts`, L66–72) **[Código]**.
-- El PR #27 (T2.1, abierto) sigue la alternativa 1: `CardMoveService` lanza el error de dominio `NotFoundError` cuando `findById` devuelve `null`, y el filtro lo traduce a 404 con `{ "error": "La tarjeta no existe" }`, sin `code` **[Estado del código]**. El código HTTP coincide con el contrato; el cuerpo depende de P5 (Sección 4.5). El mismo PR devuelve `MoveResult.blocked(n)` sin lanzar excepciones, como pide la Sección 7.8.
+- El PR #27 (T2.1, abierto) sigue la alternativa 1: `CardMoveService` lanza el error de dominio `NotFoundError` cuando `findById` devuelve `null`, y el filtro lo traduce a 404 con `{ "error": "La tarjeta no existe" }`, sin `code` **[Estado del código]**. El código HTTP coincide con el contrato; al cuerpo le falta `code`, que es obligatorio según P5 (Sección 4.5). El mismo PR devuelve `MoveResult.blocked(n)` sin lanzar excepciones, como pide la Sección 7.8.
 - El PR #35 (T3.2, abierto) usa un servicio de prueba y no traduce `CARD_NOT_FOUND` **[Estado del código]**.
 
 ### 7.7 Ejemplos
@@ -871,7 +886,7 @@ Misma ruta que E2, con este cuerpo:
 }
 ```
 
-Respuesta: **HTTP 400 [Propuesta P13]**. No se consulta la membresía y P no cambia.
+Respuesta: **HTTP 400 [Decisión P13]**. No se consulta la membresía y P no cambia.
 
 ```json
 {
@@ -880,9 +895,9 @@ Respuesta: **HTTP 400 [Propuesta P13]**. No se consulta la membresía y P no cam
 }
 ```
 
-**E6. Sin sesión → UNAUTHENTICATED [Propuesta P8]**
+**E6. Sin sesión → UNAUTHENTICATED [Decisión P8]**
 
-Cualquier petición de movimiento sin una sesión activa recibe **HTTP 401**:
+Cualquier petición de movimiento sin una sesión activa (sin la cabecera `Authorization` o con un token no válido, Sección 3) recibe **HTTP 401**:
 
 ```json
 {
@@ -891,7 +906,7 @@ Cualquier petición de movimiento sin una sesión activa recibe **HTTP 401**:
 }
 ```
 
-*Solo `code`, `outcome` y `pendingCount` forman parte del contrato. El texto de `error` es ilustrativo **[Propuesta P5]**. El catálogo completo de casos, incluidos AC-ARB-07.3 (varias pendientes) y AC-ARB-07.4 (petición directa), está en la Sección 9.*
+*Solo `code`, `outcome` y `pendingCount` forman parte del contrato. El texto de `error` es ilustrativo **[Decisión P5]**. El catálogo completo de casos, incluidos AC-ARB-07.3 (varias pendientes) y AC-ARB-07.4 (petición directa), está en la Sección 9.*
 
 ### 7.8 Correspondencia con el modelo interno
 
@@ -902,8 +917,8 @@ Cualquier petición de movimiento sin una sesión activa recibe **HTTP 401**:
 | `MoveResult.success()`: `isMoved() = true`, `getPendingCount() = 0` | `CardMoveService.moveCard` | 200 `{ "outcome": "MOVED", "pendingCount": 0 }` |
 | `MoveResult.blocked(n)`: `isMoved() = false`, `getPendingCount() = n` | `CardMoveService.moveCard` | 200 `{ "outcome": "BLOCKED", "pendingCount": n }` |
 | Fallo `CARD_NOT_FOUND` (no es un `MoveResult`; D2 §3.2) | `CardMoveService.moveCard` lo señala sin conocer HTTP; la capa HTTP lo traduce (Sección 7.6) | 404 `{ "code": "CARD_NOT_FOUND", "error": "..." }` |
-| Fallo `INVALID_INPUT` | `BoardController`, antes de invocar al servicio (D1 §3.4) | 400 **[Propuesta P13]** |
-| Fallo `ACCESS_DENIED` | `BoardController`, antes de invocar al servicio (D1 §3.4) | 403 **[Propuesta P13]** |
+| Fallo `INVALID_INPUT` | `BoardController`, antes de invocar al servicio (D1 §3.4) | 400 **[Decisión P13]** |
+| Fallo `ACCESS_DENIED` | `BoardController`, antes de invocar al servicio (D1 §3.4) | 403 **[Decisión P13]** |
 
 Reglas que se derivan de las fuentes:
 
@@ -924,21 +939,21 @@ Reglas que se derivan de las fuentes:
 
 ### 7.10 Decisiones que afectan a esta sección
 
-**Pendientes**
+**Seguimiento fuera de este contrato**
 
 | ID | Tema | Dónde se aplica |
 |---|---|---|
-| P5 | Formato de error `{ code, error }` | 7.6, 7.7 |
-| P8 | 401 con `UNAUTHENTICATED` | 7.2, 7.6, 7.7 (E6) |
 | P9 | Contrato y seguimiento del evento en tiempo real | 7.9, 11.6 |
-| P13 | 400 para `INVALID_INPUT` y 403 para `ACCESS_DENIED` | 7.2, 7.6, 7.7 (E5), 7.8 |
-| P14 | Orden de los nodos, del que depende el orden entre posiciones repetidas | 7.3, 7.4 (definida en 6.4) |
 
-**Cerradas en esta versión**
+**Cerradas**
 
 | ID | Decisión | Dónde se aplica |
 |---|---|---|
 | P1 | `BLOCKED` con HTTP 200; se descarta 409/422 | 7.6, 7.7 (E2), 7.8 |
+| P5 | Formato de error `{ code, error }` | 7.6, 7.7 |
+| P8 | 401 con `UNAUTHENTICATED` y mecanismo temporal de tokens de desarrollo | 7.2, 7.6, 7.7 (E6) |
+| P13 | 400 para `INVALID_INPUT` y 403 para `ACCESS_DENIED` | 7.2, 7.6, 7.7 (E5), 7.8 |
+| P14 | Orden de los nodos, del que depende el orden entre posiciones repetidas | 7.3, 7.4 (definida en 6.4) |
 | P2 (movimiento) | `PATCH /api/teams/{teamId}/cards/{cardId}/move` | 7.1, 7.7, 9 |
 | P6 y OQ-5 (en este contrato) | Regla de `position` | 7.3 |
 | — | Convención temporal al cerrar una tarjeta | 7.4 |
@@ -951,13 +966,13 @@ Reglas que se derivan de las fuentes:
 
 ### 8.1 Errores con `code`
 
-Todos usan el cuerpo `ErrorResponse` (Sección 4.5): `{ "code": "<code>", "error": "<descripción técnica>" }` **[Propuesta P5]**. Solo `code` forma parte del contrato; el texto de `error` no se muestra al usuario.
+Todos usan el cuerpo `ErrorResponse` (Sección 4.5): `{ "code": "<code>", "error": "<descripción técnica>" }` **[Decisión P5]**. Solo `code` forma parte del contrato; el texto de `error` no se muestra al usuario.
 
 | `code` | HTTP | Operaciones | Cuándo ocurre | Estado de los datos | Respaldo |
 |---|---|---|---|---|---|
-| `UNAUTHENTICATED` | 401 | Consulta del árbol y movimiento | No hay una sesión activa | Sin cambios | **[Propuesta P8]**; depende de OQ-1 |
-| `INVALID_INPUT` | 400 | Consulta del árbol y movimiento | `teamId` o `cardId` no son UUID; `targetColumn` no es uno de los tres valores de la Sección 4.1; `position` no cumple la Sección 7.3 | Sin cambios. No se consulta la membresía | El fallo: D2 §3.1. El código HTTP: **[Propuesta P13]** |
-| `ACCESS_DENIED` | 403 | Consulta del árbol y movimiento | El usuario no es miembro de `teamId`, o el equipo no existe. No revela si la tarjeta existe | Sin cambios | El fallo: D2 §3.1 y §3.3. El código HTTP: **[Propuesta P13]** |
+| `UNAUTHENTICATED` | 401 | Consulta del árbol y movimiento | No hay una sesión activa: en este incremento, falta la cabecera `Authorization` o su token no es válido (Sección 3) | Sin cambios | **[Decisión P8]** |
+| `INVALID_INPUT` | 400 | Consulta del árbol y movimiento | `teamId` o `cardId` no son UUID; `targetColumn` no es uno de los tres valores de la Sección 4.1; `position` no cumple la Sección 7.3 | Sin cambios. No se consulta la membresía | El fallo: D2 §3.1. El código HTTP: **[Decisión P13]** |
+| `ACCESS_DENIED` | 403 | Consulta del árbol y movimiento | El usuario no es miembro de `teamId`, o el equipo no existe. No revela si la tarjeta existe | Sin cambios | El fallo: D2 §3.1 y §3.3. El código HTTP: **[Decisión P13]** |
 | `CARD_NOT_FOUND` | 404 | Solo movimiento | No existe una tarjeta `cardId` en el equipo `teamId`, incluida una tarjeta que existe en otro equipo | Sin cambios | El fallo: D2 §3.2. El código HTTP: **[Ticket]** |
 
 **Orden de evaluación.** Si se cumplen varias condiciones a la vez, se responde la primera de esta lista: `UNAUTHENTICATED`, `INVALID_INPUT`, `ACCESS_DENIED`, `CARD_NOT_FOUND` (Secciones 6.7 y 7.2; D1 §3.4).
@@ -986,7 +1001,7 @@ El cliente puede recibir respuestas de error que no siguen `ErrorResponse`. Las 
 |---|---|---|---|
 | 1 | `fetch` lanza una excepción | Error de conexión | Mensaje genérico de conexión |
 | 2 | `response.ok` (HTTP 200) | Respuesta correcta | Consulta del árbol: lee la lista de `CardNode`. Movimiento: lee `MoveCardResponse` y decide por `outcome`. `MOVED` es un movimiento realizado. `BLOCKED` **no es un error**: es un resultado con `pendingCount` |
-| 3 | `!response.ok` y el cuerpo es JSON con un `code` de la Sección 8.1 | Error de negocio | Mensaje específico para ese `code` **[Propuesta P5]** |
+| 3 | `!response.ok` y el cuerpo es JSON con un `code` de la Sección 8.1 | Error de negocio | Mensaje específico para ese `code` **[Decisión P5]** |
 | 4 | `!response.ok` y el cuerpo no es JSON, no tiene `code` o tiene un `code` desconocido | Error genérico | Mensaje genérico. Si el código HTTP es 5xx, el mensaje indica un fallo del servidor |
 
 Reglas adicionales:
@@ -1005,7 +1020,7 @@ Reglas adicionales:
 | `INVALID_INPUT` | Devuelve la tarjeta e indica el dato inválido | D2 §1.1 |
 | `ACCESS_DENIED` | Devuelve la tarjeta e informa que no tiene acceso | D2 §1.1 |
 | `CARD_NOT_FOUND` | Devuelve la tarjeta e informa que ya no existe | D2 §1.1 |
-| `UNAUTHENTICATED` | Ninguna fuente lo describe. Mensaje que pida iniciar sesión | **[Propuesta P8]** |
+| `UNAUTHENTICATED` | Ninguna fuente de diseño lo describe. Mensaje que pida iniciar sesión | **[Decisión P8]** |
 | Errores sin `code` y de conexión | Devuelve la tarjeta y muestra un mensaje genérico | Por analogía con los fallos de D2 §1.1 |
 
 ---
@@ -1021,7 +1036,7 @@ Todos los casos de esta sección parten del árbol de la Sección 9.2, salvo el 
 | ana | Miembro del equipo A, con sesión activa. Envía todas las peticiones salvo las de las Secciones 9.9 y 9.10 |
 | luis | Usuario con sesión activa que no es miembro del equipo A |
 
-*Los nombres ana y luis son los de los ejemplos de D2 §3.1. Las credenciales de sesión no se muestran porque su mecanismo está pendiente de OQ-1.*
+*Los nombres ana y luis son los de los ejemplos de D2 §3.1. Cada uno se identifica con su propio token de desarrollo en la cabecera `Authorization: Bearer <token>` (Sección 3); la cabecera se omite en los ejemplos por brevedad. Para que los casos sean reproducibles, la base de prueba necesita a ana como miembro del equipo A en `membresias` y a luis sin esa membresía.*
 
 | Elemento | `id` | Padre | `column` | `position` |
 |---|---|---|---|---|
@@ -1042,7 +1057,7 @@ Todos los casos de esta sección parten del árbol de la Sección 9.2, salvo el 
 GET /api/teams/0a000000-0000-4000-8000-00000000000a/cards HTTP/1.1
 ```
 
-Respuesta: **HTTP 200**, ordenada según la Sección 6.4 **[Propuesta P14]**.
+Respuesta: **HTTP 200**, ordenada según la Sección 6.4 **[Decisión P14]**.
 
 ```json
 [
@@ -1306,7 +1321,7 @@ Content-Type: application/json
 }
 ```
 
-Respuesta: **HTTP 400 [Propuesta P13]**. `position` es menor que 1 (Sección 7.3). No se consulta la membresía y R2 no cambia.
+Respuesta: **HTTP 400 [Decisión P13]**. `position` es menor que 1 (Sección 7.3). No se consulta la membresía y R2 no cambia.
 
 ```json
 {
@@ -1317,9 +1332,9 @@ Respuesta: **HTTP 400 [Propuesta P13]**. `position` es menor que 1 (Sección 7.3
 
 ### 9.9 Error 401 — Sin sesión
 
-La misma petición de la Sección 9.3, enviada sin una sesión activa.
+La misma petición de la Sección 9.3, enviada sin la cabecera `Authorization` o con un token que no está en la configuración del servidor (Sección 3).
 
-Respuesta: **HTTP 401 [Propuesta P8]**. No se evalúa nada más.
+Respuesta: **HTTP 401 [Decisión P8]**. No se evalúa nada más.
 
 ```json
 {
@@ -1332,7 +1347,7 @@ Respuesta: **HTTP 401 [Propuesta P8]**. No se evalúa nada más.
 
 luis envía la misma petición de la Sección 9.3.
 
-Respuesta: **HTTP 403 [Propuesta P13]**. R2 no cambia. Si luis enviara la petición con la tarjeta inexistente de la Sección 9.11, recibiría la misma respuesta, porque la membresía se comprueba antes de buscar la tarjeta.
+Respuesta: **HTTP 403 [Decisión P13]**. R2 no cambia. Si luis enviara la petición con la tarjeta inexistente de la Sección 9.11, recibiría la misma respuesta, porque la membresía se comprueba antes de buscar la tarjeta.
 
 ```json
 {
@@ -1377,11 +1392,11 @@ Respuesta: **HTTP 404**. Ningún dato cambia.
 | Movimiento fuera de `DONE` con subtareas pendientes | 9.7 | 7.7 (E3) | D2 §3.2 |
 | Árbol con subtareas de segundo nivel | 9.2 | 6.6 | RF-ARB-07 §2; D2 §3.5 |
 | Error 400 | 9.8 | 6.7 (`teamId`), 7.7 (E5, columna) | D2 §3.1 |
-| Error 401 | 9.9 | 7.7 (E6) | **[Propuesta P8]** |
+| Error 401 | 9.9 | 7.7 (E6) | **[Decisión P8]** |
 | Error 403 | 9.10 | 6.7 | D2 §3.1 |
 | Error 404 | 9.11 | 7.7 (E4, tarjeta de otro equipo) | D2 §3.1; **[Ticket]** |
 
-*En todos los ejemplos, solo `code`, `outcome`, `pendingCount` y los campos de `CardNode` forman parte del contrato. El texto de `error` es ilustrativo **[Propuesta P5]**.*
+*En todos los ejemplos, solo `code`, `outcome`, `pendingCount` y los campos de `CardNode` forman parte del contrato. El texto de `error` es ilustrativo **[Decisión P5]**.*
 
 ---
 
@@ -1399,17 +1414,23 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 - **El orden de columnas es explícito**, no alfabético (Sección 6.4).
 - **Toda lectura y escritura filtra por equipo** (D2 §1; D2 §3.1, invariante I-4). `findById` filtra por `equipo_id`; `findDirectSubtasks` y `updateColumn` filtran por `padre_id` o `id` y dependen de que `findById` haya confirmado antes la tarjeta en el equipo (D2 §3.5; Sección 6.3) **[Código]**.
 - **Integridad de `padre_id`:** la base garantiza que el padre existe o es nulo y que una tarjeta no es su propio padre. No garantiza que el padre sea del mismo equipo (RN-06) ni que no haya ciclos largos (RN-11). Eso depende de la lógica del Módulo Dashboard (D2 §2.4), que todavía no existe (Sección 6.3).
-- **Lectura del árbol.** La consulta de la Sección 6 necesita todas las tarjetas del equipo, con título y padre, y el `pendingChildrenCount` de cada una. `PgCardRepository` ya existe en `main` (PR #36), pero solo implementa las tres operaciones de D1 §3.2 y D2 §3 (`findById`, `findDirectSubtasks` y `updateColumn`), y su fila (`CardRow`) no trae `titulo` ni `padre_id` **[Código]**. Ninguna cubre esta lectura y no hay ningún cálculo de `pendingChildrenCount`. El índice `ix_tarjetas_equipo_id` ya soporta la consulta por equipo (L102) **[Código]**. Los tickets T1.2 ("obtener nodos/hijos") y T3.2 ("GET árbol/nodos") la mencionan, pero no fijan quién calcula `pendingChildrenCount` (P4, Sección 11).
+- **Lectura del árbol.** La consulta de la Sección 6 necesita todas las tarjetas del equipo, con título y padre, y el `pendingChildrenCount` de cada una. `PgCardRepository` ya existe en `main` (PR #36), pero solo implementa las tres operaciones de D1 §3.2 y D2 §3 (`findById`, `findDirectSubtasks` y `updateColumn`), y su fila (`CardRow`) no trae `titulo` ni `padre_id` **[Código]**. Ninguna cubre esta lectura y no hay ningún cálculo de `pendingChildrenCount`. El índice `ix_tarjetas_equipo_id` ya soporta la consulta por equipo (L102) **[Código]**. Los tickets T1.2 ("obtener nodos/hijos") y T3.2 ("GET árbol/nodos") la mencionan.
 
-  Hay tres responsabilidades distintas, y este contrato solo fija la primera:
+  **Reparto entre capas [Decisión P4]:**
 
-  | Responsabilidad | Qué incluye | Quién la define |
+  | Capa | Qué hace | Por qué |
   |---|---|---|
-  | 1. Contrato JSON | Forma de `CardNode`, significado de `pendingChildrenCount` (solo hijos directos fuera de `DONE`), orden y errores | Este documento (T3.1) |
-  | 2. Consulta y recuperación de datos | Leer las tarjetas del equipo con `titulo`, `padre_id`, `columna` y `posicion` | Por decidir en P4. El ticket T1.2 menciona "obtener nodos/hijos" en el frente de persistencia |
-  | 3. Reglas de negocio y contadores | Calcular `pendingChildrenCount` con la definición de la Sección 5.2, la misma que aplica RN-12 | Por decidir en P4 (repositorio, servicio o controlador), pendiente de discusión en clase |
+  | 1. Contrato JSON (este documento, T3.1) | Forma de `CardNode`, significado de `pendingChildrenCount` (solo hijos directos fuera de `DONE`), orden y errores | Es la interfaz entre cliente y servidor |
+  | 2. Repositorio | Una operación nueva que lee en una sola consulta, filtrada por `equipo_id`, todas las tarjetas del equipo con `id`, `padre_id`, `titulo`, `columna` y `posicion`. No calcula nada | Es solo acceso a datos, como `PgCardRepository`. El índice `ix_tarjetas_equipo_id` ya soporta la consulta |
+  | 3. Servicio | Agrupa las tarjetas por padre y calcula `pendingChildrenCount` **reutilizando `CompletionRule.countPending`** | La definición de "subtarea pendiente" queda en un solo lugar, la misma que aplica RN-12 al cerrar. Se prueba sin base de datos (RNF-MAN-02) |
+  | 4. Controlador | Expone el `GET` de la Sección 6.1 y convierte el resultado en `CardNode` | Según D1, el controlador solo traduce entre HTTP y el servicio |
 
-  *El autor de T3.1 no implementa la consulta ni el cálculo. Se calcule donde se calcule, el resultado tiene que cumplir la Sección 6.3.*
+  *Alternativas descartadas: calcular el conteo en SQL (`COUNT ... WHERE columna <> 'hecho'`) duplicaría la definición de "pendiente" fuera de `CompletionRule`; si cambiara (Open Question 3 de RF-ARB-07), el árbol y RN-12 podrían contradecirse. Calcularlo en el controlador pondría una regla de negocio en la capa HTTP. Como los equipos son pequeños (de 3 a 8 personas), el cálculo en memoria no afecta al rendimiento.*
+
+  *Tipo de datos: `Card` (D1 §3.2) omite a propósito el título y el padre. La lectura del árbol usa un tipo de fila propio (por ejemplo, `CardTreeRow`) en lugar de ampliar `Card`, para no cambiar el modelo que usa el movimiento.*
+
+  *Responsable: Hare implementa P4. La operación del repositorio se coordina con Silvana, dueña de `PgCardRepository` (T1.2), y la ruta `GET` con Fredy (T3.2). El resultado tiene que cumplir la Sección 6.3.*
+- **Membresía para el 403.** La tabla `membresias` del esquema de `main` relaciona `usuario_id` con `equipo_id`, con `UNIQUE (usuario_id, equipo_id)` **[Código]**. La comprobación de la Sección 7.2 (paso 3) usa una consulta del tipo `SELECT id FROM membresias WHERE usuario_id = $1 AND equipo_id = $2` (la operación `findMembership` de D2, cambio C4). Responsable: Silvana, como ampliación de T1.2, junto con los datos de prueba de la Sección 9.1 (ana miembro del equipo A, luis no).
 - **Atomicidad** de la lectura de subtareas y el guardado al cerrar **[Pendiente OQ-4]**. La condición sigue vigente. `DbService` no ofrece transacciones, y aceptar el riesgo en este incremento está por confirmar (Sección 7.5, "Atomicidad: estado actual").
 
 ### 10.2 Lógica de negocio (T2.1, T2.2)
@@ -1423,13 +1444,16 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 
 ### 10.3 Controlador (T3.2)
 
-- **Rutas y métodos** de las Secciones 6.1 y 7.1: `PATCH /api/teams/{teamId}/cards/{cardId}/move` y, como propuesta, `GET /api/teams/{teamId}/cards` **[Propuesta P2]**. Con un prefijo común `api/teams/:teamId/cards`, las dos operaciones caben en el mismo controlador (Sección 2.3, D-4).
+- **Rutas y métodos** de las Secciones 6.1 y 7.1: `PATCH /api/teams/{teamId}/cards/{cardId}/move` y `GET /api/teams/{teamId}/cards` **[Decisión P2]**. Con un prefijo común `api/teams/:teamId/cards`, las dos operaciones caben en el mismo controlador (Sección 2.3, D-4).
 - **Orden de evaluación** de la Sección 7.2. `userId` sale de la sesión y el del cuerpo se ignora (Sección 3).
+- **Identificación temporal (401):** un *guard* de NestJS en la capa compartida lee `Authorization: Bearer <token>` y lo compara con `DEV_AUTH_TOKENS` (Sección 3). Responsable: David o Fredy. Debe hacerlo **una sola persona**, porque la pieza la comparten todos los módulos.
+- **Membresía (403):** `BoardController` llama a `findMembership` después de validar la entrada y antes de invocar al servicio. Nunca en el *guard* (Sección 7.2). Responsable: Fredy (T3.2).
+- **Códigos y cuerpos (P5 y P13):** 400, 401, 403 y 404 responden `{ code, error }` (Sección 4.5).
 - **La respuesta del movimiento se construye a partir de `MoveResult`** según la Sección 7.8; la instancia no se devuelve tal cual.
 - **`CARD_NOT_FOUND` → HTTP 404**, con cualquiera de las dos formas de traducción de la Sección 7.6 (filtro global o controlador; D1 §3.3 y §4).
-- **`ValidationError` solo para `INVALID_INPUT`**, y con el filtro actual esa respuesta sale sin `code` (Sección 7.6).
-- **La consulta del árbol** devuelve la lista completa del equipo, en el orden de la Sección 6.4 **[Propuesta P14]**.
-- **Pruebas en Postman:** el "rechazo por RN-12" se comprueba como HTTP 200 con `outcome: "BLOCKED"` (Sección 7.6). Los casos de la Sección 9 sirven como guion.
+- **`ValidationError` solo para `INVALID_INPUT`**. Con el filtro actual esa respuesta sale sin `code`, y hay que corregirlo (Sección 4.5).
+- **La consulta del árbol** devuelve la lista completa del equipo, en el orden de la Sección 6.4 **[Decisión P14]**.
+- **Pruebas en Postman:** el "rechazo por RN-12" se comprueba como HTTP 200 con `outcome: "BLOCKED"` (Sección 7.6). Los casos de la Sección 9 sirven como guion. Para 401, 403 y 200, la colección usa un token de desarrollo por usuario (ana y luis) y una petición sin cabecera `Authorization`.
 
 ### 10.4 Interfaz del árbol (T4.1, T4.2)
 
@@ -1452,27 +1476,18 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 
 ## 11. Decisiones pendientes
 
-### 11.1 Propuestas pendientes de aprobación
+### 11.1 Propuestas que siguen abiertas
 
 | ID | Tema | Propuesta actual | Secciones | Afecta a |
 |---|---|---|---|---|
-| P2 | Ruta de la consulta del árbol | `GET /api/teams/{teamId}/cards`, con `teamId` en la ruta. La ruta del movimiento ya está cerrada (Sección 11.5) | 2.3 (D-1, D-4), 3, 6.1 | T3.2, T5.1 |
-| P3 | Forma de la respuesta del árbol | Lista plana sin envoltorio, con todas las tarjetas del equipo | 4.2, 6.2, 6.3 | T1.2, T3.2, T4.1, T5.1 |
-| P4 | Conteo del árbol | `pendingChildrenCount` en cada nodo, calculado en el servidor, solo con subtareas directas y también en `DONE`. Falta definir quién lo calcula en el servidor (Sección 10.1) | 4.2, 5.4, 5.5, 6.2, 6.3 | T1.2, T3.2, T4.1, T5.1 |
-| P5 | Formato de error | `{ "code": "...", "error": "..." }`, con `error` como descripción técnica | 4.5, 7.6, 8 | T3.2, T5.1 |
-| P8 | Respuesta sin sesión | HTTP 401 con `UNAUTHENTICATED`; depende de OQ-1 | 1, 4.6, 6.7, 7.2, 8 | T3.2, T5.1 |
 | P9 | Evento en tiempo real | El requisito se mantiene. Su contrato definitivo queda fuera de este documento en este incremento, con la propuesta inicial y el seguimiento de la Sección 11.6 | 1, 7.9, 11.6 | T3.2, T4.2, T5.1, T5.2 |
-| P11 | Ubicación del documento | `docs/design/03_Contratos_JSON_RF-ARB-07.md`. Se confirma cuando la revisora apruebe el PR #33, que sigue abierto | 0 | T3.1 |
-| P13 | Códigos HTTP de dos fallos | 400 para `INVALID_INPUT` y 403 para `ACCESS_DENIED` | 4.6, 6.7, 7.6, 8 | T3.2, T5.1 |
-| P14 | Orden de los nodos | `column` (`TO_DO`, `IN_PROGRESS`, `DONE`), luego `position`, luego `id`. La aprueba la revisora, después de consultar a quien implemente la consulta del árbol | 6.4, 7.3, 7.4 | T1.2, T3.2, T4.1 |
-
-*P4 (qué capa calcula `pendingChildrenCount`), P5 (mantener o retirar `code`) y el mecanismo temporal para probar los escenarios 401 y 403 (relacionado con P8 y OQ-1) están pendientes de discusión en clase. Este documento conserva su redacción actual y no los resuelve.*
+*Es la única propuesta que queda, y es un seguimiento fuera de este contrato. Las demás (P2, P3, P4, P5, P8, P11, P13 y P14) las aprobó la revisora y están en la Sección 11.5.*
 
 ### 11.2 Preguntas abiertas de D2
 
 | ID | Pregunta | Efecto en el contrato | Secciones | Estado y quién la confirma |
 |---|---|---|---|---|
-| OQ-1 | Dónde se guarda la sesión, cómo se invalida y quién es su dueño | Condiciona P8 y el mecanismo de identidad | 1, 4.6, 6.7, 7.2 | Abierta. `main` no tiene sesión **[Código]**. El mecanismo temporal para probar 401 y 403 se discute en clase |
+| OQ-1 | Dónde se guarda la sesión, cómo se invalida y quién es su dueño | Condiciona el mecanismo definitivo de identidad | 1, 3, 4.6 | Abierta para el login definitivo. `main` no tiene sesión **[Código]**. Para este incremento rige el mecanismo temporal de tokens de desarrollo (Sección 3, P8), que no cambia las respuestas cuando llegue el login |
 | OQ-2 | Qué ocurre al mover una tarjeta a la columna en la que ya está | Respuesta no definida | 5.3, 7.9 | Abierta. RF-ARB-07 §4.3 y D2 §3.1 la ponen como precondición sin definir la respuesta. La decide el equipo al actualizar D2 |
 | OQ-3 | Qué hacer con un padre en `DONE` que queda con una subtarea pendiente | El contrato solo lo representa; no lo resuelve | 5.5, 7.9 | Abierta. Coincide con las Open Questions 1 y 2 de RF-ARB-07 y con la "cobertura parcial de RN-12" del ADR 0003. La decide el equipo |
 | OQ-4 | Cómo se logra que la lectura de subtareas y el guardado sean atómicos | Interno del servidor; no cambia la forma de las peticiones ni de las respuestas. La condición sigue vigente | 7.5, 7.9, 10.1 | Abierta. Hoy no hay mecanismo **[Código]**. La aceptación temporal del riesgo la deben confirmar David y Silvana (Sección 7.5) |
@@ -1504,11 +1519,15 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 | Corregir el criterio del ticket T1.1 que pide una columna de estado con "bloqueado" | Contradice D2 §2.1 y §2.4 | 5.4, 10.1 |
 | Corregir el criterio del ticket T2.1 que pide lanzar `ValidationError` al bloquear | Contradice D1 y D2; cambiaría el código a 400 y perdería `pendingCount` | 7.6, 10.2 |
 | Corregir el ticket T3.1: los códigos 400/422 para RN-12 y la autoría "en conjunto con Deisy" | El contrato responde 200 para `BLOCKED`; el autor es Hare | 0, 7.6 |
-| Trasladar a D1 y D2 las propuestas de la Sección 2.3 que acepte la revisora | Que el diseño y el contrato coincidan, sin que el contrato reemplace a D1 y D2 | 2.3 |
+| Trasladar a D1 y D2 las propuestas D-1 a D-5 de la Sección 2.3, aceptadas por la revisora | Que el diseño y el contrato coincidan, sin que el contrato reemplace a D1 y D2 | 2.3 |
 | Actualizar el diagrama 04 a HTTP 200 para `BLOCKED` | Está desactualizado; su actualización corresponde a T4.2 | 2.3 (D-3), 7.6 |
-| Definir, según lo que se decida en P5, si `INVALID_INPUT` y `CARD_NOT_FOUND` llevan `code` | Con el filtro actual, `ValidationError` produce `{ error }` sin `code`, y el `NotFoundError` del PR #27 también | 4.5, 7.6, P5 |
+| Hacer que `INVALID_INPUT` y `CARD_NOT_FOUND` lleven `code` en el filtro global de `common/` | P5 lo exige. Hoy `ValidationError` produce `{ error }` sin `code`, y el `NotFoundError` del PR #27 también. Como el filtro es compartido, debe cambiarlo una sola persona | 4.5, 7.6 |
+| Implementar el *guard* temporal de identificación (401) | P8. Lo hace David o Fredy; hay que asignarlo a uno solo | 3, 7.2, 10.3 |
+| Implementar `findMembership` y los datos de prueba de membresía | Necesarios para el 403 (P13). Responsable: Silvana (ampliación de T1.2) | 7.2, 9.1, 10.1 |
+| Usar `findMembership` en `BoardController` y probar 401, 403 y 200 en Postman | P8 y P13. Responsable: Fredy (T3.2) | 7.2, 10.3 |
+| Implementar la lectura del árbol y el cálculo de `pendingChildrenCount` | P4. Responsable: Hare, coordinando con Silvana (repositorio) y Fredy (ruta `GET`) | 6, 10.1 |
 
-*Este documento no asigna quién realiza estas acciones.*
+*Las responsabilidades de las cinco últimas filas forman parte de las decisiones P4, P8 y P13. Las demás acciones no tienen responsable asignado en este documento.*
 
 ### 11.5 Decisiones cerradas
 
@@ -1522,10 +1541,18 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 | P2 (movimiento) | `PATCH /api/teams/{teamId}/cards/{cardId}/move`; método confirmado por el responsable de T3.2 | 2.3 (D-4), 7.1 |
 | P10 | La revisora aprueba T3.1; David, Fredy y Silvana se consultan en los puntos que afectan a sus tickets | 0, 12.1 |
 | — | `CARD_NOT_FOUND` se traduce a 404 en la capa HTTP, con el filtro global o con el controlador | 7.6 |
+| P4 | `pendingChildrenCount`: el repositorio lee todas las tarjetas del equipo, el servicio calcula el conteo con `CompletionRule.countPending` y el controlador arma `CardNode`. Lo implementa Hare | 4.2, 6.2, 10.1 |
+| P5 | Formato de error `{ "code": "...", "error": "..." }`, con `error` como descripción técnica que no se muestra al usuario | 4.5, 8 |
+| P8 | Sin identificación válida, 401 con `UNAUTHENTICATED`. Mecanismo temporal para este incremento: tokens de desarrollo en `Authorization: Bearer <token>`, configurados en `DEV_AUTH_TOKENS` | 3, 4.6, 7.2 |
+| P13 | 400 para `INVALID_INPUT` y 403 para `ACCESS_DENIED`. La membresía se comprueba en el controlador, después de validar | 4.6, 7.2, 8 |
+| P2 (consulta del árbol) | `GET /api/teams/{teamId}/cards`, con `teamId` en la ruta | 2.3 (D-1, D-4), 6.1 |
+| P3 | Respuesta del árbol: lista plana sin envoltorio, con todas las tarjetas del equipo | 4.2, 6.2, 6.3 |
+| P14 | Orden de los nodos: `column` (`TO_DO`, `IN_PROGRESS`, `DONE`), luego `position`, luego `id` | 6.4, 7.3, 7.4 |
+| P11 | Ubicación `docs/design/03_Contratos_JSON_RF-ARB-07.md` | 0 |
 
 *Los identificadores P7 y P12 se usaron durante la redacción y no aparecen en el documento: P7 (mover a la misma columna) se trata como OQ-2, y P12 (correspondencia entre `MoveResult` y la respuesta) quedó resuelta siguiendo D1, en la fila de `MoveResult` de esta tabla.*
 
-*"Cerradas" significa que el autor las da por definidas en esta versión del contrato. Todas siguen sujetas a la aprobación de la revisora (Sección 12.1). P11 se cerró en la v0.4 y vuelve a la Sección 11.1 en la v0.5.*
+*Todas las decisiones de esta tabla están aprobadas: P4, P5, P8 y P13 de forma expresa, y el resto con la aprobación del documento por la revisora (12/12/2026; Sección 12.1).*
 
 ### 11.6 Seguimiento del evento en tiempo real **[Propuesta P9]**
 
@@ -1597,9 +1624,9 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 | Integrante | Papel en T3.1 | Estado | Fecha |
 |---|---|---|---|
 | Hare Zeiyiukuin Atehortua Rincon | Autor y responsable | — | — |
-| Deisy Viviana Lara Sisa | Revisora. Su aprobación cierra T3.1 | Pendiente | — |
+| Deisy Viviana Lara Sisa | Revisora. Su aprobación cierra T3.1 | **Aprobado** | 12/12/2026 |
 
-*T3.1 queda aprobado cuando la revisora lo aprueba. Puede aceptar cada propuesta o pedir una alternativa.*
+*T3.1 queda aprobado con la aprobación de la revisora. Aprobó de forma expresa P4 (reparto entre capas del cálculo de `pendingChildrenCount`, que implementa Hare), P5 (formato de error), P8 con el mecanismo temporal de tokens de desarrollo y P13 (códigos 400 y 403), y aprobó el documento completo, incluidas las propuestas D-1 a D-5 de la Sección 2.3. Lo comunicó el autor el 12/12/2026. Para que conste en el repositorio, la revisora debe registrar la aprobación en el PR #33.*
 
 **Consultas puntuales.** Estos integrantes pueden revisar los puntos que afectan a sus tickets. Su opinión se tiene en cuenta, pero su aprobación no es un requisito para cerrar T3.1.
 
@@ -1607,7 +1634,7 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 |---|---|---|---|
 | Silvana Ramirez Ardila | T1.1, T1.2 | Lectura del árbol desde la persistencia (Sección 2.3, D-1; Sección 10.1); integridad de `padre_id` y dependencia de RN-06 y RN-11 (Sección 6.3); atomicidad y transacciones en `DbService` (Sección 7.5). El `CHECK (posicion >= 1)`, el `DEFAULT 1` y la ausencia de `UNIQUE` ya están en `main` (PR #34) | Sugerida |
 | David Esteban Raigosa Socha | T2.1, T2.2 | Formas de traducir `CARD_NOT_FOUND` y diferencia de formato con `NotFoundError` (Secciones 4.5 y 7.6); correspondencia con `MoveResult` (Sección 7.8); aceptación temporal del riesgo de atomicidad (Sección 7.5) | Sugerida |
-| Fredy Humberto Garzon Salgado | T3.2, T4.2 | Rutas y prefijo del controlador (Sección 2.3, D-4); respuestas del movimiento (Sección 7.6); evento en tiempo real (Sección 11.6) | Sugerida |
+| Fredy Humberto Garzon Salgado | T3.2, T4.2 | Rutas y prefijo del controlador (Sección 2.3, D-4); respuestas del movimiento (Sección 7.6); identificación temporal y comprobación de membresía (Secciones 3, 7.2 y 10.3); evento en tiempo real (Sección 11.6) | Sugerida |
 
 ### 12.2 Historial de versiones
 
@@ -1618,5 +1645,6 @@ La correspondencia entre `MoveResult`, los fallos de dominio y las respuestas HT
 | v0.3 | Secciones 8 a 12. En la Sección 0, eliminación del hash de `main` y paso de todas las secciones a Candidata |
 | v0.4 | Revisión del PR #33: autor Hare y revisora Deisy; Jira `SLAC-7`; movimiento con `PATCH`; nueva Sección 2.3 con las diferencias con D1 y D2 y sus propuestas (D-1 a D-5); dos formas válidas de traducir `CARD_NOT_FOUND` sin que el servicio conozca HTTP (Sección 7.6); `titulo` y `posicion` confirmados con el esquema de `main`; seguimiento del evento en tiempo real (Sección 11.6); aprobación por la revisora, con consultas puntuales (Sección 12.1) |
 | v0.5 | Contraste con `main` en `0fdef20`. **Fuentes:** esquema SQL (PR #30 y PR #34), `PgCardRepository` (PR #36), `db_service.ts`, ADR 0004 (Propuesto), RF-KAN-05 y RNF-REN-02; tabla de estado de los PR, que distingue `main` de los PR abiertos #27 y #35 (Sección 2.1). **`position`:** se corrige la afirmación de que `main` tenía `DEFAULT 0` sin `CHECK`; ahora tiene `DEFAULT 1` y `CHECK (posicion >= 1)`. También se explica por qué la validación de la API sigue siendo necesaria (D-2, 4.2, 4.3, 7.3, 10.1, 11.3). **Columnas:** la traducción implementada en `PgCardRepository` se cita como **[Código]** (Secciones 3 y 10.1). **Árbol:** `PgCardRepository` no cubre la lectura del árbol ni el cálculo de `pendingChildrenCount`; se separan el contrato, la consulta y el cálculo (4.2, 10.1). **`parentId`:** la Sección 6.3 distingue lo que garantiza la base (clave foránea y `CHECK`) de lo que depende de RN-06 y RN-11. **Atomicidad:** se describen la condición exigida, el mecanismo disponible, la limitación y la aceptación del riesgo pendiente de confirmar (7.5, 7.9, 10.1, 11.2, 11.3). **Errores:** se compara lo implementado (`ValidationError`, `NotFoundError` del PR #27, `HttpException`, 500) con el formato propuesto, y se registra el estado de 401 y 403 (4.5, 4.6, 7.6, 8.2). **P11** vuelve a estar pendiente. **OQ:** estado y responsable de confirmar cada una; se añade OQ-10 (11.2). **Evento en tiempo real:** citas literales de los requisitos, corrección del alcance de RF-KAN-05 y diferencia entre RF-ARB-07 y D2 sobre el rechazo (11.6). No cambian las decisiones de la v0.4 ni los ejemplos JSON |
+| v0.6 | Decisiones aprobadas por la revisora. **P5:** el formato `{ code, error }` deja de ser propuesta; la tabla de la Sección 4.5 pasa a listar cambios obligatorios en la implementación, y el filtro global debe añadir `code` (4.5, 8, 11.4). **P13:** 400 para `INVALID_INPUT` y 403 para `ACCESS_DENIED`, con su justificación (4.6). **P8:** 401 `UNAUTHENTICATED` y mecanismo temporal de tokens de desarrollo en `Authorization: Bearer <token>` (`DEV_AUTH_TOKENS`, solo en desarrollo); la membresía se comprueba en el controlador después de validar, no en el *guard* (3, 4.6, 7.2, 8, 9). **P4:** el repositorio lee, el servicio calcula `pendingChildrenCount` con `CompletionRule` y el controlador arma `CardNode`, con un tipo de fila propio en lugar de ampliar `Card`; lo implementa Hare (4.2, 10.1). **Reparto** de las piezas de P4, P8 y P13 (10.1, 10.3, 11.4). Nueva marca **[Decisión Pn]**. **D-5** queda cerrada. OQ-1 queda abierta solo para el login definitivo. **Documento aprobado por la revisora:** todas las secciones pasan a Aprobada y P2, P3, P11 y P14 se cierran; solo P9 queda como seguimiento fuera del contrato (0, 11, 12.1). No cambian los ejemplos JSON |
 
 *Las fechas de cada versión se registran al publicar el documento.*
