@@ -66,8 +66,8 @@ export type Column = 'TO_DO' | 'IN_PROGRESS' | 'DONE';
 
 /**
  * Una tarjeta en la respuesta del árbol (contrato 4.2).
- * `pendingChildrenCount` depende de [Propuesta P4]: su cálculo en el servidor
- * aún no está decidido. No debe actualizarse con el `pendingCount` de un
+ * `pendingChildrenCount` se decidió en el contrato v0.6 (P4) y lo calcula el
+ * servidor. No debe actualizarse con el `pendingCount` de un
  * movimiento (contrato 4.4).
  */
 export interface CardNode {
@@ -95,9 +95,9 @@ export interface MoveCardResponse {
 
 /**
  * Códigos de error de negocio (contrato 4.6).
- * Dependencias del contrato: 400/403 son [Propuesta P13]; 401 es [Propuesta P8]
- * y depende de OQ-1; el formato `{ code, error }` es [Propuesta P5]. Si P5 se
- * retira, el cliente dejaría de poder distinguir por `code`.
+ * Decisiones del contrato v0.6: 400/403 (P13), 401 (P8) y el formato
+ * `{ code, error }` (P5). OQ-1 (login definitivo) sigue abierta. Si P5
+ * cambiara, el cliente dejaría de poder distinguir por `code`.
  */
 export type ErrorCode = 'INVALID_INPUT' | 'UNAUTHENTICATED' | 'ACCESS_DENIED' | 'CARD_NOT_FOUND';
 
@@ -111,7 +111,7 @@ export interface ErrorResponse {
 // --- Rutas (contrato 6.1 y 7.1) ----------------------------------------------
 //
 // Prefijo `/api`: el proxy de Vite solo reenvía esas rutas (contrato 3).
-// La ruta de la consulta del árbol es [Propuesta P2]; la del movimiento es
+// La ruta de la consulta del árbol se decidió en v0.6 (P2); la del movimiento es
 // [Decisión del contrato]. Si el contrato cambia una ruta, se edita solo aquí.
 export const apiRoutes = {
   tree: (teamId: string) => `/api/teams/${encodeURIComponent(teamId)}/cards`,
@@ -129,7 +129,7 @@ export const apiRoutes = {
 export const userMessages = {
   // 400 INVALID_INPUT — contrato 8.1; D2 §1.1 ("indica el dato inválido").
   INVALID_INPUT: 'No pudimos procesar la acción porque algún dato no es válido. Revísalo e inténtalo de nuevo.',
-  // 401 UNAUTHENTICATED — [Propuesta P8]; D2 §1.1 (mensaje que pida iniciar sesión).
+  // 401 UNAUTHENTICATED — contrato v0.6 (P8); D2 §1.1 (mensaje que pida iniciar sesión).
   UNAUTHENTICATED: 'Tu sesión no está activa. Inicia sesión de nuevo para continuar.',
   // 403 ACCESS_DENIED — contrato 8.1: se limita al equipo (una tarjeta de otro
   // equipo es CARD_NOT_FOUND, no ACCESS_DENIED). D2 §1.1 ("informa que no tiene acceso").
@@ -259,7 +259,7 @@ async function fetchWithTimeout(input: string, init?: RequestInit): Promise<Resp
  * genérico, salvo que el código HTTP sea 5xx, en cuyo caso indica un fallo del
  * servidor. 
  *
- * Dependencia del contrato: si [Propuesta P5] retira `code`, ningún error
+ * Dependencia del contrato: si el formato con `code` (P5) cambiara, ningún error
  * traería `code` y todos caerían en el paso 4; ya se contempla.
  */
 async function httpErrorMessage(response: Response): Promise<string> {
