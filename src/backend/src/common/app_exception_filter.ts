@@ -17,7 +17,9 @@ export class AppExceptionFilter implements ExceptionFilter {
     const response = host.switchToHttp().getResponse<JsonResponse>();
 
     if (exception instanceof ValidationError) {
-      response.status(400).json({ error: exception.message });
+      // Cuerpo { code, error } igual que NotFoundError: el cliente decide por el code,
+      // no por el texto (contrato T3.1).
+      response.status(400).json({ code: exception.code, error: exception.message });
       return;
     }
 
