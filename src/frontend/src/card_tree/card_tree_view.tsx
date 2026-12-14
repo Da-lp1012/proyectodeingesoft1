@@ -48,6 +48,11 @@ export interface CardTreeViewProps {
    * de subtareas. Sin valor, todas las ramas empiezan desplegadas.
    */
   initialExpandedDepth?: number;
+  /**
+   * T5.2: notifica la tarjeta seleccionada en el tablero (o null al deseleccionar), para
+   * que un contenedor externo actúe sobre ella. Opcional: no cambia la selección interna.
+   */
+  onSelectNode?: (id: string | null) => void;
 }
 
 const transitionMs = 340;
@@ -103,11 +108,16 @@ interface CardDrag {
   moved: boolean;
 }
 
-export function CardTreeView({ nodes, initialExpandedDepth }: CardTreeViewProps) {
+export function CardTreeView({ nodes, initialExpandedDepth, onSelectNode }: CardTreeViewProps) {
   const tree = useMemo(() => buildCardTree(nodes), [nodes]);
   const roots = useMemo(() => rootsOf(tree), [tree]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => collapsedForDepth(tree, initialExpandedDepth));
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // T5.2: avisa al contenedor externo de la tarjeta seleccionada, sin alterar la selección
+  // interna. Solo notifica; si no se pasa onSelectNode, no hace nada.
+  useEffect(() => {
+    onSelectNode?.(selectedId);
+  }, [selectedId, onSelectNode]);
   // Desplazamiento horizontal del mundo para que la tarjeta que se pliega o despliega no se
   // mueva en pantalla mientras el resto del árbol se reorganiza a su alrededor.
   const [worldShift, setWorldShift] = useState(0);
