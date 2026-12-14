@@ -893,3 +893,60 @@ button:disabled {
     animation: none;
   }
 }
+
+/* ============================================================================
+   T5.2 — Barra de acciones del árbol (integración). Clases con prefijo `t52-`,
+   propias de T5.2; no modifican la maqueta del árbol (card_tree de T4.1/T4.2).
+   ============================================================================ */
+.t52-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.t52-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.t52-actions__label {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.t52-actions select {
+  margin-left: 4px;
+  padding: 4px 8px;
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.t52-actions button {
+  padding: 5px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.t52-actions button:hover:not(:disabled) {
+  background: var(--card);
+  border-color: #c3c8d1;
+}
+
+.t52-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
