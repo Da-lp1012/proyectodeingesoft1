@@ -122,7 +122,7 @@ describe('BoardController - autenticacion (401, guard)', () => {
 });
 
 describe('BoardController - validacion de entrada (400, con token valido de Ana)', () => {
-  const casos: Array<{ nombre: string; card?: string; body: unknown }> = [
+  const casos: Array<{ nombre: string; card?: string; body: object }> = [
     { nombre: 'columna "toString"', body: { targetColumn: 'toString', position: 1 } },
     { nombre: 'columna "ARCHIVADA"', body: { targetColumn: 'ARCHIVADA', position: 1 } },
     { nombre: 'position 0', body: { targetColumn: 'DONE', position: 0 } },
