@@ -13,6 +13,10 @@ services:
       DB_USER: ${DB_USER:?Falta DB_USER en el archivo .env}
       DB_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en el archivo .env}
       PORT: 3000
+      # Autenticacion temporal de desarrollo (ADR 0007). Sin esta variable el guard
+      # rechaza todo con 401. Se toma del .env; si no esta, el guard queda sin tokens.
+      # Añadido por T5.2 para la verificacion de integracion (ver doc 07). Config compartida.
+      DEV_AUTH_TOKENS: ${DEV_AUTH_TOKENS:-}
     # Plan B si la base está en la misma VM: usar DB_HOST=host.docker.internal
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -38,6 +42,12 @@ services:
       # El proxy de Vite corre dentro del contenedor web, así que apunta al servicio api.
       API_PROXY_TARGET: http://api:3000
       WATCH_POLLING: ${WATCH_POLLING:-false}
+      # Variables del cliente (ADR 0007 y T5.2). Vite las expone en el JavaScript del
+      # navegador (prefijo VITE_), asi que valen SOLO para el token de desarrollo y el
+      # equipo de prueba, nunca para credenciales reales. Se toman del .env.
+      # Añadidas por T5.2 para la verificacion de integracion (ver doc 07). Config compartida.
+      VITE_DEV_AUTH_TOKEN: ${VITE_DEV_AUTH_TOKEN:-}
+      VITE_DEV_TEAM_ID: ${VITE_DEV_TEAM_ID:-}
     volumes:
       - ./frontend:/app
       - /app/node_modules

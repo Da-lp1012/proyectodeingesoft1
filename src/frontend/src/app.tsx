@@ -1,5 +1,14 @@
 import { type FormEvent, useCallback, useEffect, useState } from 'react';
 import { createItem, getHealth, type Item, listItems } from './api';
+// T5.2: tablero del árbol de RF-ARB-07 conectado a la API (pieza propia de T5.2).
+import { CardTreeBoard } from './card_tree_integration/card_tree_board';
+
+// T5.2: equipo cuyo árbol se muestra. No hay login ni selector de equipo todavía
+// (OQ-1), así que el teamId sale de la configuración local de entorno, igual que
+// el token de desarrollo (VITE_DEV_AUTH_TOKEN). En desarrollo se apunta al equipo A
+// del seed (002_seed_dev_membresias.sql). No se versiona ningún valor: si la
+// variable no está definida, no se monta el tablero (ver README/doc de integración).
+const devTeamId = import.meta.env?.VITE_DEV_TEAM_ID as string | undefined;
 
 type LayerState = 'checking' | 'up' | 'down';
 
@@ -102,8 +111,24 @@ export function App() {
         </section>
       </aside>
 
-      {/* Área principal: formulario y lista */}
+      {/* Área principal: árbol de proyecto (T5.2) y, debajo, el walking skeleton */}
       <main className="content">
+      {/* T5.2: árbol de RF-ARB-07 conectado al backend real. Solo se monta si hay
+          un equipo configurado (VITE_DEV_TEAM_ID); sin él no hay contra qué integrar. */}
+      {devTeamId ? (
+        <section aria-labelledby="arbol-titulo">
+          <h2 id="arbol-titulo">Árbol de proyecto</h2>
+          <CardTreeBoard teamId={devTeamId} />
+        </section>
+      ) : (
+        <section aria-labelledby="arbol-titulo">
+          <h2 id="arbol-titulo">Árbol de proyecto</h2>
+          <p className="empty">
+            Define <code>VITE_DEV_TEAM_ID</code> en el entorno del frontend para ver el árbol del equipo.
+          </p>
+        </section>
+      )}
+
       <section aria-labelledby="items-titulo">
         <h2 id="items-titulo">Mensajes</h2>
 
