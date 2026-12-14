@@ -253,7 +253,7 @@ El equipo usó asistentes de IA como apoyo durante el desarrollo de la Entrega 2
 - **Pruebas:** apoyo para diseñar los casos de prueba (unitarios, de persistencia y la verificación manual con Postman) y para preparar los datos de prueba (seeds del árbol).
 - **Coordinación de integración:** apoyo para resolver conflictos de merge y revisar pull requests.
 
-**Verificación y responsabilidad:** todo el código fue verificado por el equipo (typecheck en verde y pruebas pasando) antes de integrarlo a `main`. La IA se usó para producir y revisar software, no para reemplazar el entendimiento: cada integrante entiende y puede explicar los archivos del flujo que defiende, según exige la política del curso.
+**Verificación y responsabilidad:** todo el código fue verificado por el equipo (typecheck en verde y pruebas pasando) antes de integrarlo a `main`. "La IA se usó como herramienta de apoyo y no para reemplazar el criterio del equipo: cada integrante comprende el diseño, la lógica y el funcionamiento de los componentes en los que participó, conforme a los lineamientos del curso."
 
 ## Equipo y licencia
 
