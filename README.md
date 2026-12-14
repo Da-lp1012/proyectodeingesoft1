@@ -240,7 +240,20 @@ Ambas usan autenticación temporal de desarrollo; no apuntes las solicitudes ni 
 - [Decisiones de arquitectura (ADR)](docs/adr/)
 - [Diagramas](docs/diagramas/)
 
-No se encontró una declaración de uso de IA específica para Delivery 2 en `main`; por eso no se enlaza un documento inexistente.
+## Declaración de uso de IA
+
+El equipo usó asistentes de IA como apoyo durante el desarrollo de la Entrega 2. Se declara aquí según la política del curso (Delivery 2, Sección 3).
+
+**Herramientas usadas:**  Kiro (Claude), ChatGPT, GitHub Copilot, Claude, Gemini.
+
+**Dónde y para qué se usó:**
+
+- **Generación y revisión de código:** apoyo para redactar y revisar controladores, servicios y pruebas del flujo RF-ARB-07 (por ejemplo `BoardController`, `CardTreeController`, el registro del módulo y los tests de controlador).
+- **Documentación:** apoyo para redactar este README, los documentos de diseño e integración y los comentarios del código.
+- **Pruebas:** apoyo para diseñar los casos de prueba (unitarios, de persistencia y la verificación manual con Postman) y para preparar los datos de prueba (seeds del árbol).
+- **Coordinación de integración:** apoyo para resolver conflictos de merge y revisar pull requests.
+
+**Verificación y responsabilidad:** todo el código fue verificado por el equipo (typecheck en verde y pruebas pasando) antes de integrarlo a `main`. La IA se usó para producir y revisar software, no para reemplazar el entendimiento: cada integrante entiende y puede explicar los archivos del flujo que defiende, según exige la política del curso.
 
 ## Equipo y licencia
 
