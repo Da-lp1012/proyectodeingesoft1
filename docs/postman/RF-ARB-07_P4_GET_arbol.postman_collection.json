@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "RF-ARB-07 P4 - Consulta del arbol (GET CardTreeController)",
+    "description": "Pruebas del endpoint GET /api/teams/:teamId/cards (P4, SLAC-9). Requiere el backend en localhost:3000 contra la base de prueba (contenedor slackless-testdb con los seeds 001/002/003_seed_dev_arbol_rf_arb_07). Tokens dev: tok-ana-xxxx (ana, miembro del equipo A) y tok-luis-xxxx (luis, NO miembro).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "teamId", "value": "e0000000-0000-4000-8000-00000000000a" },
+    { "key": "tokenAna", "value": "tok-ana-xxxx" },
+    { "key": "tokenLuis", "value": "tok-luis-xxxx" }
+  ],
+  "item": [
+    {
+      "name": "1) 401 sin token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards" ]
+        },
+        "description": "Sin cabecera Authorization. Esperado: HTTP 401, { code: UNAUTHENTICATED }."
+      }
+    },
+    {
+      "name": "2) 400 teamId no es UUID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenAna}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/NO-ES-UUID/cards",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "NO-ES-UUID", "cards" ]
+        },
+        "description": "teamId con forma invalida en la ruta. Esperado: HTTP 400, { code: INVALID_INPUT }. Se valida antes de consultar membresia (ADR 0007)."
+      }
+    },
+    {
+      "name": "3) 403 luis no es miembro",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenLuis}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards" ]
+        },
+        "description": "Luis esta identificado pero NO pertenece al equipo A. Esperado: HTTP 403, { code: ACCESS_DENIED }."
+      }
+    },
+    {
+      "name": "4) 200 arbol de ana (9 nodos)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenAna}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards" ]
+        },
+        "description": "Ana es miembro del equipo A. Esperado: HTTP 200 con la lista plana de nodos del arbol (9 nodos del seed). Cada nodo trae id, parentId, title, column, position y pendingChildrenCount. Orden del contrato (6.4): columna TO_DO -> IN_PROGRESS -> DONE, luego posicion, luego id. El nodo raiz 'Entregar RF-ARB-07' debe tener pendingChildrenCount=2."
+      }
+    }
+  ]
+}
