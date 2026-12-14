@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "RF-ARB-07 T3.2 - Mover/Cerrar tarjeta (BoardController)",
+    "description": "Pruebas del endpoint PATCH /api/teams/:teamId/cards/:cardId/move (SLAC-9, T3.2). Requiere el backend corriendo en localhost:3000 contra la base de prueba (contenedor slackless-testdb con los seeds 001/002/003). Tokens dev: tok-ana-xxxx (ana, miembro) y tok-luis-xxxx (luis, NO miembro).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "teamId", "value": "e0000000-0000-4000-8000-00000000000a" },
+    { "key": "cardPadre", "value": "a1000000-0000-4000-8000-000000000001" },
+    { "key": "cardHoja", "value": "a1000000-0000-4000-8000-000000000003" },
+    { "key": "cardInexistente", "value": "a1000000-0000-4000-8000-0000000000ff" },
+    { "key": "tokenAna", "value": "tok-ana-xxxx" },
+    { "key": "tokenLuis", "value": "tok-luis-xxxx" }
+  ],
+  "item": [
+    {
+      "name": "1) 401 sin token",
+      "request": {
+        "method": "PATCH",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"targetColumn\": \"IN_PROGRESS\",\n  \"position\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards/{{cardHoja}}/move",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards", "{{cardHoja}}", "move" ]
+        },
+        "description": "Sin cabecera Authorization. Esperado: HTTP 401, { code: UNAUTHENTICATED }."
+      }
+    },
+    {
+      "name": "2) 400 columna invalida",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenAna}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"targetColumn\": \"NOPE\",\n  \"position\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards/{{cardHoja}}/move",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards", "{{cardHoja}}", "move" ]
+        },
+        "description": "targetColumn no valida. Esperado: HTTP 400, { error }. El 400 sale antes que el 403 (ADR 0007)."
+      }
+    },
+    {
+      "name": "3) 403 luis no es miembro",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenLuis}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"targetColumn\": \"IN_PROGRESS\",\n  \"position\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards/{{cardHoja}}/move",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards", "{{cardHoja}}", "move" ]
+        },
+        "description": "Luis esta identificado pero NO pertenece al equipo A. Esperado: HTTP 403, { code: ACCESS_DENIED }."
+      }
+    },
+    {
+      "name": "4) 200 MOVED (mover hoja)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenAna}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"targetColumn\": \"IN_PROGRESS\",\n  \"position\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards/{{cardHoja}}/move",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards", "{{cardHoja}}", "move" ]
+        },
+        "description": "Ana mueve una tarjeta sin subtareas. Esperado: HTTP 200, { outcome: MOVED, pendingCount: 0 }."
+      }
+    },
+    {
+      "name": "5) 200 BLOCKED (cerrar padre con pendiente)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenAna}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"targetColumn\": \"DONE\",\n  \"position\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards/{{cardPadre}}/move",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards", "{{cardPadre}}", "move" ]
+        },
+        "description": "Ana intenta CERRAR (mover a DONE) un padre con una subtarea pendiente. RN-12 lo bloquea. Esperado: HTTP 200, { outcome: BLOCKED, pendingCount: 1 }. BLOCKED no es error (P1)."
+      }
+    },
+    {
+      "name": "6) 404 tarjeta inexistente",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenAna}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"targetColumn\": \"IN_PROGRESS\",\n  \"position\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/api/teams/{{teamId}}/cards/{{cardInexistente}}/move",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "teams", "{{teamId}}", "cards", "{{cardInexistente}}", "move" ]
+        },
+        "description": "cardId con forma UUID valida pero inexistente. Esperado: HTTP 404, { code: CARD_NOT_FOUND }."
+      }
+    }
+  ]
+}
