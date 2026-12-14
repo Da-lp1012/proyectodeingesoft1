@@ -110,7 +110,7 @@ export class BoardController {
   private parseColumn(value: unknown): Column {
     const columnValues: string[] = Object.values(Column);
     if (typeof value !== 'string' || !columnValues.includes(value)) {
-      throw new ValidationError('La columna destino no es válida');
+      throw new ValidationError('INVALID_INPUT', 'La columna destino no es válida');
     }
     return value as Column;
   }
@@ -120,7 +120,7 @@ export class BoardController {
   // mal formado al repositorio real (evita un 500 de PostgreSQL).
   private parseId(value: string, nombre: string): void {
     if (!uuidPattern.test(value)) {
-      throw new ValidationError(`El identificador de ${nombre} no es válido`);
+      throw new ValidationError('INVALID_INPUT', `El identificador de ${nombre} no es válido`);
     }
   }
 
@@ -134,6 +134,7 @@ export class BoardController {
       value > maxPosition
     ) {
       throw new ValidationError(
+        'INVALID_INPUT',
         `La posición debe ser un entero entre 1 y ${maxPosition}`,
       );
     }
