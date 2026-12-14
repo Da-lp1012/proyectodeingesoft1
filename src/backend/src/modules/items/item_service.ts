@@ -17,11 +17,11 @@ export class ItemService {
   // Recibe unknown porque viene directo del cuerpo de la petición, sin garantías de tipo.
   create(rawTitle: unknown): Promise<Item> {
     if (typeof rawTitle !== 'string' || rawTitle.trim() === '') {
-      throw new ValidationError('El mensaje es obligatorio');
+      throw new ValidationError('INVALID_INPUT', 'El mensaje es obligatorio');
     }
     const title = rawTitle.trim();
     if (title.length > maxTitleLength) {
-      throw new ValidationError(`El mensaje no puede superar los ${maxTitleLength} caracteres`);
+      throw new ValidationError('INVALID_INPUT', `El mensaje no puede superar los ${maxTitleLength} caracteres`);
     }
     return this.repository.create({ title });
   }
