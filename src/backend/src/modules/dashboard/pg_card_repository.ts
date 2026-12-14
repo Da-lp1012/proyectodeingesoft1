@@ -2,6 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import { DbService } from '../../db/db_service';
 import { Card, Column } from './card_model';
 import { CardRepository } from './card_repository';
+import { CardTreeRow } from './card_tree_model';
+import { CardTreeRepository } from './card_tree_repository';
 
 // Implementacion real de CardRepository contra PostgreSQL (tarea T1.2).
 // CardMoveService / CompletionRule dependen de la interfaz CardRepository, no de
@@ -56,8 +58,32 @@ function toCard(row: CardRow): Card {
   };
 }
 
+// Forma de la fila para la lectura del arbol (P4): incluye padre_id y titulo,
+// que Card no tiene. snake_case, tal como sale de la base.
+interface CardTreeRowDb {
+  id: string;
+  padre_id: string | null;
+  titulo: string;
+  columna: string;
+  posicion: number;
+}
+
+// Traduce una fila de la base al modelo de lectura del arbol CardTreeRow.
+function toCardTreeRow(row: CardTreeRowDb): CardTreeRow {
+  return {
+    id: row.id,
+    parentId: row.padre_id,
+    title: row.titulo,
+    column: dbToColumn[row.columna],
+    position: row.posicion,
+  };
+}
+
+// Implementa el contrato del movimiento (CardRepository, T1.2) y el de la lectura
+// del arbol (CardTreeRepository, P4). Son interfaces separadas a proposito (ver
+// card_tree_repository.ts); una sola clase puede cumplir ambas.
 @Injectable()
-export class PgCardRepository implements CardRepository {
+export class PgCardRepository implements CardRepository, CardTreeRepository {
   constructor(@Inject(DbService) private readonly db: DbService) {}
 
   // Busca una tarjeta por equipo e identificador. null si no existe en ese
@@ -88,5 +114,19 @@ export class PgCardRepository implements CardRepository {
       'UPDATE tarjetas SET columna = $2, posicion = $3 WHERE id = $1',
       [cardId, columnToDb[column], position],
     );
+  }
+
+  // Lectura del arbol (P4): todas las tarjetas del equipo, de cualquier columna y
+  // nivel, en UNA sola consulta filtrada por equipo (usa el indice
+  // ix_tarjetas_equipo_id). Trae id, padre_id, titulo, columna y posicion, con la
+  // columna traducida a Column. El orden lo aplica el servicio, no este metodo; no
+  // calcula pendingChildrenCount (eso es del CardTreeService con CompletionRule).
+  // Lista vacia si el equipo no tiene tarjetas o no existe.
+  async findTreeRowsByTeam(teamId: string): Promise<CardTreeRow[]> {
+    const result = await this.db.query<CardTreeRowDb>(
+      'SELECT id, padre_id, titulo, columna, posicion FROM tarjetas WHERE equipo_id = $1',
+      [teamId],
+    );
+    return result.rows.map(toCardTreeRow);
   }
 }
