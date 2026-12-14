@@ -6,6 +6,10 @@ import { CompletionRule } from './completion_rule';
 import { cardRepositoryToken } from './card_repository';
 import { PgCardRepository } from './pg_card_repository';
 import { membershipRepositoryToken, PgMembershipRepository } from './membership_repository';
+// Consulta del arbol (P4): controlador GET, servicio y token del repositorio de lectura.
+import { CardTreeController } from './card_tree_controller';
+import { CardTreeService } from './card_tree_service';
+import { cardTreeRepositoryToken } from './card_tree_repository';
 
 // Modulo Dashboard: logica de negocio de RF-ARB-07.
 //   - CompletionRule: regla RN-12 (cuenta subtareas pendientes).
@@ -18,13 +22,21 @@ import { membershipRepositoryToken, PgMembershipRepository } from './membership_
 // T3.2 (Fredy): BoardController es el punto de entrada HTTP; usa CardMoveService y, para
 // el 403, el repositorio de membresias (findMembership, T6.2). El guard de autenticacion
 // (ADR 0007) se aplica en el propio controlador con @UseGuards(DevAuthGuard).
+//
+// P4 (Fredy): CardTreeController expone GET /api/teams/:teamId/cards y delega en
+// CardTreeService (Hare). cardRepositoryToken y cardTreeRepositoryToken apuntan ambos a
+// la MISMA instancia de PgCardRepository con useExisting (lo pidio Hare en P4): asi
+// movimiento y consulta comparten un solo repositorio en vez de crear dos instancias.
 @Module({
   imports: [DbModule],
-  controllers: [BoardController],
+  controllers: [BoardController, CardTreeController],
   providers: [
     CompletionRule,
     CardMoveService,
-    { provide: cardRepositoryToken, useClass: PgCardRepository },
+    CardTreeService,
+    PgCardRepository,
+    { provide: cardRepositoryToken, useExisting: PgCardRepository },
+    { provide: cardTreeRepositoryToken, useExisting: PgCardRepository },
     { provide: membershipRepositoryToken, useClass: PgMembershipRepository },
   ],
   exports: [CardMoveService],
