@@ -50,6 +50,11 @@ export interface CardTreeViewProps {
   initialExpandedDepth?: number;
   /** T4.2: el boton "Cerrar" de cada tarjeta emite el nodo. Conectar con la API es T5.2. */
   onCloseNode?: (node: CardTreeNodeData) => void;
+  /**
+   * T5.2: notifica la tarjeta seleccionada en el tablero (o null al deseleccionar), para
+   * que un contenedor externo actúe sobre ella. Opcional: no cambia la selección interna.
+   */
+  onSelectNode?: (id: string | null) => void;
   /** T4.2: mensaje de error/alerta a mostrar; null u omitido = sin alerta. */
   errorMessage?: string | null;
   /** T4.2: refleja el estado de carga en la vista. */
@@ -109,11 +114,16 @@ interface CardDrag {
   moved: boolean;
 }
 
-export function CardTreeView({ nodes, initialExpandedDepth, onCloseNode, errorMessage, isLoading }: CardTreeViewProps) {
+export function CardTreeView({ nodes, initialExpandedDepth, onCloseNode, onSelectNode, errorMessage, isLoading }: CardTreeViewProps) {
   const tree = useMemo(() => buildCardTree(nodes), [nodes]);
   const roots = useMemo(() => rootsOf(tree), [tree]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => collapsedForDepth(tree, initialExpandedDepth));
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // T5.2: avisa al contenedor externo de la tarjeta seleccionada, sin alterar la selección
+  // interna. Solo notifica; si no se pasa onSelectNode, no hace nada.
+  useEffect(() => {
+    onSelectNode?.(selectedId);
+  }, [selectedId, onSelectNode]);
   // Desplazamiento horizontal del mundo para que la tarjeta que se pliega o despliega no se
   // mueva en pantalla mientras el resto del árbol se reorganiza a su alrededor.
   const [worldShift, setWorldShift] = useState(0);
