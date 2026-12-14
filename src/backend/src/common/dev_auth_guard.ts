@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, Optional, UnauthorizedException } from '@nestjs/common';
 import { parseDevAuthTokens } from './dev_auth_tokens';
 
 // Peticion con el userId que este guard deja disponible para el controlador.
@@ -24,7 +24,10 @@ export interface RequestWithUser {
 export class DevAuthGuard implements CanActivate {
   private readonly tokens: Map<string, string>;
 
-  constructor(tokens?: Map<string, string>) {
+  // @Optional(): sin este decorador Nest intenta inyectar el parámetro y falla al
+  // resolver el guard por DI. Marcarlo opcional deja que use el mapa del entorno cuando
+  // nadie provee tokens, y que los tests pasen un mapa explícito.
+  constructor(@Optional() tokens?: Map<string, string>) {
     this.tokens = tokens ?? parseDevAuthTokens(process.env.DEV_AUTH_TOKENS);
   }
 

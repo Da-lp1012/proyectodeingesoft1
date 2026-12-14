@@ -33,11 +33,11 @@ describe('AppExceptionFilter', () => {
     expect(result.body).toEqual({ code: 'CARD_NOT_FOUND', error: 'La tarjeta no existe' });
   });
 
-  it('ValidationError -> 400 (no cambia)', () => {
+  it('ValidationError -> 400 con cuerpo { code, error }', () => {
     const { host, result } = fakeHost();
-    filter.catch(new ValidationError('dato invalido'), host);
+    filter.catch(new ValidationError('INVALID_INPUT', 'dato invalido'), host);
     expect(result.status).toBe(400);
-    expect(result.body).toEqual({ error: 'dato invalido' });
+    expect(result.body).toEqual({ code: 'INVALID_INPUT', error: 'dato invalido' });
   });
 
   it('HttpException conserva su propio codigo y su cuerpo', () => {
