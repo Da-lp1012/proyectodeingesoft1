@@ -48,11 +48,17 @@ export interface CardTreeViewProps {
    * de subtareas. Sin valor, todas las ramas empiezan desplegadas.
    */
   initialExpandedDepth?: number;
+  /** T4.2: el boton "Cerrar" de cada tarjeta emite el nodo. Conectar con la API es T5.2. */
+  onCloseNode?: (node: CardTreeNodeData) => void;
   /**
    * T5.2: notifica la tarjeta seleccionada en el tablero (o null al deseleccionar), para
    * que un contenedor externo actúe sobre ella. Opcional: no cambia la selección interna.
    */
   onSelectNode?: (id: string | null) => void;
+  /** T4.2: mensaje de error/alerta a mostrar; null u omitido = sin alerta. */
+  errorMessage?: string | null;
+  /** T4.2: refleja el estado de carga en la vista. */
+  isLoading?: boolean;
 }
 
 const transitionMs = 340;
@@ -108,7 +114,7 @@ interface CardDrag {
   moved: boolean;
 }
 
-export function CardTreeView({ nodes, initialExpandedDepth, onSelectNode }: CardTreeViewProps) {
+export function CardTreeView({ nodes, initialExpandedDepth, onCloseNode, onSelectNode, errorMessage, isLoading }: CardTreeViewProps) {
   const tree = useMemo(() => buildCardTree(nodes), [nodes]);
   const roots = useMemo(() => rootsOf(tree), [tree]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => collapsedForDepth(tree, initialExpandedDepth));
@@ -409,7 +415,12 @@ export function CardTreeView({ nodes, initialExpandedDepth, onSelectNode }: Card
     .join(' ');
 
   return (
-    <section className="card-tree" aria-label="Árbol de proyecto">
+    <section className={`card-tree${isLoading ? ' card-tree--loading' : ''}`} aria-label="Árbol de proyecto" aria-busy={isLoading ? true : undefined}>
+      {errorMessage && (
+        <div className="card-tree-alert" role="alert">
+          {errorMessage}
+        </div>
+      )}
       <div className="card-tree-legend">
         <ul className="card-tree-legend__items">
           {legendCategories.map((category) => (
@@ -582,6 +593,7 @@ export function CardTreeView({ nodes, initialExpandedDepth, onSelectNode }: Card
                       category={cardCategoryOf(info.node)}
                       highlight={highlight}
                       isCollapsed={isCollapsed}
+                      onCloseNode={onCloseNode}
                     />
                     {info.hasChildren && (
                       <button
